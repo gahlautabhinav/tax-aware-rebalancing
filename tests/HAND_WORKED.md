@@ -66,3 +66,29 @@ Worked from the pre-registration alone, before running the engine. All matched.
 | C | 3 units for 100.00, sold one at a time | costs 33.33, 33.33, 33.34: nothing lost |
 | E | 2 units costing 30.20. Selling one nets −5.00, because charges exceed its price | loss 15.10 + 5.00 = 20.10 |
 | D | Three single units, sold together for 100.00 | proceeds 33.33, 33.33, 33.34 |
+
+# Costs and prices (P2)
+
+Worked out from sections 5 and 7 of `PREREGISTRATION.md` before the code.
+
+## Costs
+
+Per Rs 1,00,000 traded: STT 100. Exchange 3.0699, SEBI 0.10, GST 18% x 3.1699 = 0.570582, half-spread 50. Stamp duty 15, on purchases only. Depository charge 20, on sales only.
+
+| # | Case | Working | STT | Other charges |
+|---|---|---|---|---|
+| 27 | Buy 1,00,000, volatility 0 | 15 + 3.0699 + 0.10 + 0.570582 + 50 | 100 | **68.74** |
+| 28 | Sell 1,00,000, volatility 0 | 3.0699 + 0.10 + 0.570582 + 50 + 20 | 100 | **73.74** |
+| 29 | Sell and rebuy, without the 20 | 168.74 + 153.74 = 322.48, the "about Rs 322" in section 5 | | |
+| 30 | Buy 1,00,000, daily volatility 2% | impact: 2% x sqrt(1,00,000 / 200 crore) = 2% x 0.00707107 = 0.0141421%, so 14.1421 more | 100 | **82.88** |
+| 31 | Sell 2 crore, daily volatility 2% | impact: 2% x sqrt(0.01) = 0.2%, so 40,000. Rest: 200 x 53.740482 + 20 = 10,768.0964 | 20,000 | **50,768.10** |
+
+## Prices
+
+| # | Case | Working |
+|---|---|---|
+| 32 | No volatility, no failures | price grows 1.134 / 1.013 = 1.119447 a year, so 100.00 becomes 111.9447 after 252 days. With the 1.3% dividend reinvested: 1.119447 x 1.013 = 1.134 |
+| 33 | No volatility, failure 0.5% a year | the daily chance h satisfies (1 − h)^252 = 0.995. A survivor grows 1.119447 / 0.995 = 1.125073 a year, so the average over survivors and failures is still 1.119447 |
+| 34 | Compound growth of the market | 1.134 x exp(−0.22² / 2) = 1.1069, close to the 11% it was derived from. Spreading 13.4% as 13.4%/252 a day would give 1.1434 a year instead |
+| 35 | Volatility at beta 1 | own part: sqrt(0.44² − 0.22²) = 38.1%. Correlation 0.22² / 0.44² = 0.25. With 35%: 0.22² / 0.35² = 0.395 |
+| 36 | Winners keep rising by 0.5% a month, 5 shares | ranked worst to best, extra return per month: −0.25%, −0.125%, 0, +0.125%, +0.25%. One twenty-first of that each day. The sum is zero |

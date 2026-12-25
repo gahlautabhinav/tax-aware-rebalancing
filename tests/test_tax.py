@@ -81,11 +81,13 @@ def test_tax_never_falls_when_income_rises(other, kind):
     rng = random.Random(1)
     for _ in range(300):
         rest = {k: rng.choice([0, 50_000, 900_000, 1_990_000, 6_980_000]) for k in ("st_gain", "lt_gain", "dividends")}
+        rest |= {k: rng.choice([0, 0, rng.randrange(300_000)]) for k in ("st_loss", "lt_loss")}
+        carried = [Loss(rng.randrange(1, 12), rng.random() < 0.5, p(rng.randrange(200_000))) for _ in range(rng.randrange(3))]
         for top in (0, 390_000, 1_190_000, 4_990_000, 9_990_000):
             rest[kind] = max(0, top - other + rng.randrange(20_000))
-            low = run(other=other, **rest).tax
+            low = run(other=other, year=12, carried=carried, **rest).tax
             rest[kind] += rng.randrange(1, 5_000)
-            assert run(other=other, **rest).tax >= low
+            assert run(other=other, year=12, carried=carried, **rest).tax >= low
 
 
 def test_losses_are_conserved():

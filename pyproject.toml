@@ -1,0 +1,13 @@
+[project]
+name = "taxstudy"
+version = "0.1.0"
+description = "Pre-registered study: does a tax-aware rebalancing engine beat simple habits after Indian tax?"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

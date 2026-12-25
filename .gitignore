@@ -1,0 +1,32 @@
+# internal, never ship
+CLAUDE.md
+CLAUDE.local.md
+HANDOFF.md
+docs/PLAN.md
+.claude/
+graphify-out/
+.codegraph/
+.superpowers/
+
+# secrets
+.env
+.env.*
+*.key
+
+# raw research notes; cited findings go into docs/ when ready
+research/
+
+# private scripts for checking real prices; not part of the study
+tools/
+
+# all downloaded market data and anything derived from it: private, never commit
+data/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.hypothesis/

@@ -3,6 +3,7 @@ name = "taxstudy"
 version = "0.1.0"
 description = "Pre-registered study: does a tax-aware rebalancing engine beat simple habits after Indian tax?"
 requires-python = ">=3.10"
+dependencies = ["numpy==2.2.6"]  # exact: other versions may draw different random numbers
 license = { file = "LICENSE" }
 
 [project.optional-dependencies]

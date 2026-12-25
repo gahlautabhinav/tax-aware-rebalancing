@@ -338,3 +338,26 @@ Items 1, 2 and 4 settle points the text did not cover. Item 3 adds a little to s
 2. **Unused basic exemption (low-income side check only):** dividends and other income use the exemption first. What is left is taken off short-term gains, then long-term gains, once in total. The Rs 1,25,000 limit applies to the long-term gains that remain. Sections 196(2) and 198(3) don't say how to share it when both kinds of gain are present.
 3. **Rebate just above Rs 12 lakh of income (low-income side check only):** section 9 mentions the rebate only up to Rs 12 lakh. The Act also gives relief just above it, in section 156(2)(b), so that is applied. The rebate never exceeds slab tax, as section 156(3) says. It can't move a result: this investor pays slab tax only once dividends pass Rs 2 lakh a year, which needs a portfolio of about Rs 1.5 crore.
 4. **Rounding:** tax is calculated exactly and rounded once to the nearest paisa, not to the nearest Rs 10 as on a real return.
+
+### 2026-12-26: readings fixed while building prices, costs and realism checks (P2)
+
+Written before any of the 200 realism histories was simulated. No setting, limit or step changes.
+
+**Prices**
+1. **Average return:** 13.4% is the expected growth over a whole year, so a day's share is 1.134^(1/252) − 1. This gives the market about 10.7% compound, close to the 11% it was derived from. Prices grow at 1.134 / 1.013 a year, so that with the 1.3% dividend the total is 13.4%.
+2. **Rs 100** is each share's price on day 1. The price doesn't drop on the dividend day.
+3. **Failures** can happen from day 2, so a share is never bought and lost on the same day. The upward drift that makes up for failures starts on day 2 too.
+4. **Winners and losers side checks:** shares still alive are ranked on the evening before each month, and the extra return is spread evenly over the month's 21 days. It starts in the first study month, because failures and rules start then as well.
+
+**Costs**
+
+5. STT is rounded to the nearest paisa. The other charges are added up and rounded once.
+
+**Realism checks.** All use the 2,520 study days, except that items 10 and 11 start from the price on day 1, so they use 2,519 returns. "Average" means over the 200 histories.
+
+6. **Market returns** are those of the simulated market itself, not of the 20 shares.
+7. **Single-share statistics** (extreme days, calmer periods, correlations) use shares that didn't fail during the 10 years. Failures are independent of returns, so this doesn't pick out calmer shares. The other checks include failed shares.
+8. **Longer periods look calmer** must hold both for the market and for single shares.
+9. **Turbulence:** months are ranked within each history by the market's daily volatility in that month. The top fifth is 24 of 120 months.
+10. **A few big winners:** share and market returns both leave out dividends, and a failed share counts as −100%.
+11. **Settings recovered:** the average return is the mean daily return over all shares still alive, counting a failure as −100%, turned into a yearly figure with the dividend added. Its standard error comes from the spread between histories. The failure rate is failures divided by the days at risk.

@@ -5,6 +5,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from taxstudy import prices
 from taxstudy.prices import DAY_1, MONTH, YEAR, Settings, clustered, simulate
 
 SEED = 3_000_001
@@ -20,7 +21,46 @@ def test_shape_and_starting_price():
     paths = simulate(SEED, MAIN)
     assert DAY_1 == 3 * YEAR
     assert paths.price.shape == (13 * YEAR, 20) and paths.market.shape == (13 * YEAR,)
-    assert np.allclose(paths.price[DAY_1], 100, rtol=1e-14) and paths.market[DAY_1] == 100
+    assert np.allclose(paths.price[DAY_1], 100, rtol=1e-14) and paths.market[DAY_1] == pytest.approx(100, rel=1e-14)
+
+
+def test_registered_settings():
+    """Section 7 of the pre-registration. The price fingerprint below would also move, but it can be re-recorded."""
+    assert MAIN == Settings(years=10, shares=20, market_return=0.134, dividend=0.013, market_volatility=0.22,
+                            share_volatility=0.44, beta_spread=0.25, failure=0.005, tilt=0, tilt_months=0)
+    assert prices.MARKET_GARCH == dict(alpha=0, gamma=0.19, beta=0.874)
+    assert prices.OWN_GARCH == dict(alpha=0.09, gamma=0, beta=0.87)
+    assert (prices.MARKET_T, prices.OWN_T, prices.FLOOR, prices.DISCARDED) == (7, 4, -0.95, 1_000)
+
+
+def test_first_possible_failure_is_day_2():
+    price = simulate(SEED, replace(MAIN, shares=200, failure=1 - 1e-15)).price  # a 13% chance each day
+    first = (price == 0).argmax(axis=0)
+    assert first.min() == DAY_1 + 1
+
+
+def test_a_failure_is_not_known_before_it_happens():
+    """A share failing during a month was still ranked at its start, and one failing the evening before wasn't."""
+    settings = replace(MAIN, shares=40, failure=0.9, years=2)
+    tried = {"first day": 0, "day before": 0}
+    for seed in range(SEED, SEED + 60):
+        plain = simulate(seed, settings).price
+        for start in range(DAY_1 + MONTH, len(plain) - 1, MONTH):
+            for name, day in (("first day", start), ("day before", start - 1)):
+                failing = (plain[day - 1] > 0) & (plain[day] == 0)
+                left = plain[start + 1] > 0
+                if not failing.any() or left.sum() < 2:
+                    continue
+                tilted = simulate(seed, replace(settings, tilt=0.01, tilt_months=6)).price
+                extra = tilted[start + 1, left] / tilted[start, left] - plain[start + 1, left] / plain[start, left]
+                ranked = (plain[start - 1] > 0).sum()
+                spots = (extra * MONTH / 0.01 + 0.5) * (ranked - 1)  # 0 for the worst, ranked - 1 for the best
+                assert np.allclose(spots, np.rint(spots), atol=1e-6)
+                assert len(set(np.rint(spots))) == left.sum()
+                tried[name] += 1
+        if min(tried.values()) >= 3:
+            return
+    pytest.fail(f"too few cases: {tried}")
 
 
 def test_32_growth_without_noise():
@@ -109,13 +149,14 @@ def test_tilt_skips_failed_shares():
     price = simulate(SEED, settings).price
     tilted = simulate(SEED, replace(settings, tilt=0.01, tilt_months=6)).price
     assert np.array_equal(price == 0, tilted == 0)
-    start = next(s for s in range(DAY_1, len(price), MONTH) if 3 <= (price[s + MONTH - 1] > 0).sum() <= 15)
-    alive = price[start + MONTH - 1] > 0
-    known = price[start - 1] > 0
-    extra = (tilted[start + 1] / tilted[start] - price[start + 1] / price[start])[alive]
-    if (alive == known).all():
-        assert extra.sum() == pytest.approx(0, abs=1e-12)
-    assert np.abs(extra).max() <= 0.005 / MONTH + 1e-12
+    # A month that starts with some shares failed and loses none that day: the survivors' tilts still add to zero.
+    alive = price > 0
+    start = next(s for s in range(DAY_1 + MONTH, len(price), MONTH)
+                 if alive[s - 1].sum() <= 15 and (alive[s - 1] == alive[s + 1]).all())
+    left = alive[start]
+    extra = tilted[start + 1, left] / tilted[start, left] - price[start + 1, left] / price[start, left]
+    assert extra.sum() == pytest.approx(0, abs=1e-12)
+    assert np.ptp(extra) == pytest.approx(0.01 / MONTH)
 
 
 def test_settings_come_back_out():
@@ -142,4 +183,5 @@ def test_rejects_bad_settings(bad):
         simulate(SEED, replace(MAIN, **bad))
 
 
-GOLDEN = "to be recorded from the first correct run"
+# Recorded on Windows from the first run that passed the tests above. Other systems must give the same prices.
+GOLDEN = "c483b981d3b8873966adac262a96fe8b0bafccd59dd91d98f68d9ac4426f4b2e"

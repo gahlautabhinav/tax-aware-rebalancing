@@ -330,4 +330,11 @@ Yahoo Finance prices for about 40 large NSE shares, from 2011, on Abhinav's lapt
 
 ## Amendments
 
-None.
+### 2026-12-26: readings fixed while building the tax engine (P1)
+
+Items 1, 2 and 4 settle points the text did not cover. Item 3 adds a little to section 9. No step, setting or verdict band changes, and nothing had been simulated.
+
+1. **Losses of the same year competing for long-term gains:** the long-term loss is used first, because a short-term loss has more uses later. The law sets no order.
+2. **Unused basic exemption (low-income side check only):** dividends and other income use the exemption first. What is left is taken off short-term gains, then long-term gains, once in total. The Rs 1,25,000 limit applies to the long-term gains that remain. Sections 196(2) and 198(3) don't say how to share it when both kinds of gain are present.
+3. **Rebate just above Rs 12 lakh of income (low-income side check only):** section 9 mentions the rebate only up to Rs 12 lakh. The Act also gives relief just above it, in section 156(2)(b), so that is applied. The rebate never exceeds slab tax, as section 156(3) says. It can't move a result: this investor pays slab tax only once dividends pass Rs 2 lakh a year, which needs a portfolio of about Rs 1.5 crore.
+4. **Rounding:** tax is calculated exactly and rounded once to the nearest paisa, not to the nearest Rs 10 as on a real return.

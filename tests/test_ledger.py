@@ -40,6 +40,13 @@ def test_d_proceeds_are_not_lost_to_rounding():
     assert book.sell(0, 10, 3, 10_000) == Gains(st_gain=1)
 
 
+def test_e_a_tiny_sale_can_cost_more_than_it_earns():
+    book = Ledger(1)
+    book.buy(0, 0, 2, 3_020)
+    assert book.gains(0, 10, 1, -500) == Gains(st_loss=2_010)
+    assert book.sell(0, 10, 2, -501) == Gains(st_loss=3_521)
+
+
 def test_gains_and_losses_are_kept_apart():
     book = Ledger(2)
     book.buy(0, 0, 1, 10_000)
@@ -56,7 +63,7 @@ def test_paise_are_conserved():
         for _ in range(30):
             day += rng.randrange(1, 60)
             if book.quantity(0) and rng.random() < 0.5:
-                money = rng.randrange(1_000_000)
+                money = rng.randrange(-2_000, 1_000_000)
                 g = book.sell(0, day, rng.randrange(1, book.quantity(0) + 1), money)
                 received += money
                 net += g.st_gain - g.st_loss + g.lt_gain - g.lt_loss
@@ -79,7 +86,7 @@ def test_never_bought_and_sold_on_the_same_day():
     book.buy(0, 12, 1, 100)
 
 
-@pytest.mark.parametrize("quantity, money", [(0, 1), (-1, 1), (6, 1), (1, -1)])
+@pytest.mark.parametrize("quantity, money", [(0, 1), (-1, 1), (6, 1), (1.0, 1), (1, 1.5)])
 def test_rejects_impossible_sales(quantity, money):
     book = Ledger(1)
     book.buy(0, 0, 5, 500)
@@ -95,3 +102,13 @@ def test_rejects_going_back_in_time():
         book.buy(0, 9, 1, 100)
     with pytest.raises(ValueError):
         book.sell(0, 9, 1, 100)
+    book.buy(0, 11, 1, 100)
+    book.sell(0, 20, 1, 100)
+    with pytest.raises(ValueError):
+        book.sell(0, 19, 1, 100)
+
+
+@pytest.mark.parametrize("quantity, cost", [(0, 1), (1.5, 1), (1, 1.5), (1, -1)])
+def test_rejects_impossible_purchases(quantity, cost):
+    with pytest.raises(ValueError):
+        Ledger(1).buy(0, 0, quantity, cost)

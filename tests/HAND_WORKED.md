@@ -92,3 +92,36 @@ Per Rs 1,00,000 traded: STT 100. Exchange 3.0699, SEBI 0.10, GST 18% x 3.1699 = 
 | 34 | Compound growth of the market | 1.134 x exp(−0.22² / 2) = 1.1069, close to the 11% it was derived from. Spreading 13.4% as 13.4%/252 a day would give 1.1434 a year instead |
 | 35 | Volatility at beta 1 | own part: sqrt(0.44² − 0.22²) = 38.1%. Correlation 0.22² / 0.44² = 0.25. With 35%: 0.22² / 0.35² = 0.395 |
 | 36 | Winners keep rising by 0.5% a month, 5 shares | ranked worst to best, extra return per month: −0.25%, −0.125%, 0, +0.125%, +0.25%. One twenty-first of that each day. The sum is zero |
+
+# Steps and engine (P3)
+
+Worked out from sections 3 to 6 of `PREREGISTRATION.md` before the code. Rs 10 lakh, 20 shares, no dividends, no new money unless stated. Each unit of a flat Rs 100 share costs 100.17 to buy (0.168740482% charges). Selling costs 0.153740482% plus 20.
+
+| # | Case | Working |
+|---|---|---|
+| 37 | Day 1 | 50,000 each buys 499 units for 49,984.20, leaving 15.80 x 20 = 316.00. That buys three more units, for shares 0, 1 and 2. Units: 500, 500, 500, then 499. Cash 15.49 |
+| 38 | Step 0, April check, 10,000 arrives | 10,015.49 / 20 = 500.77 each: 4 units for 400.67. Left: 2,002.09, which buys 19 more units, lowest value first: shares 3 to 19 (then all hold 504), then 0 and 1. Units: 505, 505, 504, ... Cash 98.86 |
+
+**One share doubles.** Share 0 goes from 100 to 200 on one day and stays there. Its daily volatility over 252 days is 1 / sqrt(252) = 6.299%. The portfolio is 1,00,000 + 9,48,300 + 15.49 = 10,48,315.49, so the target is 52,415.77 and the excess 47,584.23: 237 units, 47,400. Impact 6.299% x sqrt(47,400 / 200 crore) = 0.0306672%, so other charges are 25.47 + 14.54 + 20 = 60.01, and STT 47.40. Cost of the 237: 50,034.37 x 237 / 500 = 23,716.29. Gain 23,623.70.
+
+| # | Case | Working |
+|---|---|---|
+| 39 | Step 1 | first sale is the April check of year 2, on day 12, when the day-1 purchase is long-term. The gain is under 1,25,000, so no tax. 47,308.08 goes to the lowest: 1,700 lifts shares 3 to 19 to 50,000, then 2,400.42 each for 19 shares. Units bought: 23 or 24 each, then 18 more one at a time: 24 for shares 1 and 2, 25 for 3 to 18, 24 for 19. Cash 28.41 |
+| 40 | Step 2 | the weight is 9.5%, above 7%, so it sells at the next check. Short-term: 20.8% x 23,623.70 = 4,913.73 held back. 42,394.35 goes to the lowest: units 22, 22, then 23 for shares 3 to 7, then 22. Cash 23.01 |
+| 41 | Step 3, share 0 falls to 90, 10,000 arrives | share 0 is worth 45,000: 4,900 lifts it to 49,900, then 1,800 lifts 18 shares to 50,000, then 165.77 each. Units: 57 for share 0, 2, 2, then 3 for shares 3 to 12 and 2 for the rest. Cash 68.62. Step 2 would split the money equally |
+| 42 | Step 4, waiting | with the share at 200 it sells nothing until the April check of year 2, then sells the same 237 units as case 39, tax free |
+| 42b | Step 4, cap: share 0 goes to 400 | portfolio 11,48,315.49, weight 17.4%. 15% is 1,72,247.32, so 69 units are sold at once (27,600). STT 27.60. Volatility 18.898%, other charges 54.21. Gain 20,641.05, tax 4,293.34. Then it waits, though the weight is still above 7% |
+
+**Harvest test, no price impact**
+
+| # | Case | Working |
+|---|---|---|
+| 43 | Short-term gains of 20,000 so far. 1,000 units costing 100.07 each, now at 50, short-term | each unit loses 50.07 plus charges, so the gains run out at 398.8 units. Net benefit of 398: 1,317.86. Of **399: 1,319.41**. Of 400: 1,312.35. For 399: tax saved 4,160 − 13% x 20,008.65 − charges 50.67 and 33.58 − 0.78% x 19,899.33 |
+| 44 | Nothing so far. 2,000 units costing 100 each, now at 180, long-term | the limit is reached at 1,564.6 units. Net benefit of 1,564: 13,123.92. Of **1,565: 13,128.60**. Of 1,566: 13,126.63 |
+| 45 | Case 43 without the gains | a loss that can't be used gets no credit: nothing is harvested |
+
+**Engine**
+
+| # | Case | Working |
+|---|---|---|
+| 46 | The registered example, at Rs 1 a unit | don't sell 1,127; sell half now 1,135; sell all now 1,449. Without counting new money: 1,437, 1,424, 1,449. The example measures gains before sale charges |

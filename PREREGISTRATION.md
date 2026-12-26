@@ -397,3 +397,34 @@ Written before the pilot, and before any comparison between steps was computed. 
 
 14. Charges estimated inside the harvest test and the engine are not rounded to paise. Charges really paid are.
 15. If tax is still owed in April after the new money, the largest holding is sold a few units at a time until it is covered. Each sale first holds back its own tax. No test run has needed this.
+
+### 2026-12-27: readings fixed while building the measurement, before the pilot (P3)
+
+Written before any wealth was compared between steps. No setting, step or verdict band changes.
+
+**Final wealth and % a year**
+
+1. **Final wealth** is all cash after the final sale and that year's tax, less any tax still unpaid, and never below zero. If any history ends with nothing, the guaranteed amount is zero.
+2. **Time** is counted in trading days from close to close, 252 to a year. The starting amount grows from day 1 to the last day, and each payment of new money from its check day to the last day.
+
+**Interval, verdict and N**
+
+3. **Resampling:** 2,000 draws with replacement, each of as many histories as were run. The random generator is started from 4,000,001, so every comparison made on the same number of histories uses the same draws. In each draw the guaranteed amount, the % a year and the gap are worked out again. Percentiles are interpolated linearly.
+4. **Verdict:** each end of the interval is rounded to 6 decimals of a % a year before it is compared with the lines. This only removes computer rounding error.
+5. **Standard error of the main gap:** the standard deviation (dividing by 1,999) of the 2,000 resampled gaps, rounded to 6 decimals. N is worked out from that rounded figure.
+6. **The pilot** runs steps 6 and 7 only: Rs 10 lakh, with new money, caution level 3.
+7. **Other comparisons:** each step against the step before it, scored at the same caution level, in every case that is run. Their bands are descriptions.
+8. **No early look:** results are worked out only once all histories of a run are finished.
+
+**Shown beside it.** Each is worked out for every history. All but the median and the worst 5% are then averaged over histories.
+
+9. **Wealth just before the final sale:** shares at the last day's closing prices, plus all cash, less tax still unpaid and less this year's tax on gains and dividends already received. The charges and tax of the final sale are not taken off.
+10. **Worst 5%:** the average final wealth of the 5% of histories that end lowest, their number rounded up.
+11. **Yearly volatility:** the standard deviation of daily returns x sqrt(252), from day 1 to the last day, before the final sale. Each day's wealth is measured as in item 9. New money is taken off on the day it arrives, so it doesn't count as a return.
+12. **Largest single-share weight:** the highest share of that wealth in one company at any day's close, before the final sale.
+13. **Tax and charges paid** are totals over the whole period, final sale included. Charges are STT plus all other charges, price impact included.
+14. **Number of trades:** all buying of one share on one day is one trade, and so is all selling. Day 1 and the final sale count.
+
+**Side checks**
+
+15. They run at caution level 3 only, because each changes one setting from the main case.

@@ -125,3 +125,34 @@ Worked out from sections 3 to 6 of `PREREGISTRATION.md` before the code. Rs 10 l
 | # | Case | Working |
 |---|---|---|
 | 46 | The registered example, at Rs 1 a unit | don't sell 1,127; sell half now 1,135; sell all now 1,449. Without counting new money: 1,437, 1,424, 1,449. The example measures gains before sale charges |
+
+# Measures and N
+
+Worked out from section 8 of `PREREGISTRATION.md` before the code. All wealth here is made up, except case 53, which uses flat prices.
+
+**Guaranteed amount.** Two histories, ending with Rs 1 lakh and Rs 2 lakh.
+
+| # | Caution | Working |
+|---|---|---|
+| 47 | 2 | 2 / (1/1 + 1/2) = **1.333333** lakh |
+| 48 | 3 | average of 1 and 1/4 is 0.625; 1 / sqrt(0.625) = **1.264911** lakh |
+| 49 | 5 | average of 1 and 1/16 is 17/32; (32/17)^(1/4) = **1.171319** lakh |
+
+**% a year.** Days are counted from close to close, 252 to a year. Day 1 to the last day of year 1 is 251 days.
+
+| # | Case | Working |
+|---|---|---|
+| 50 | No new money, 2 years, 10 lakh becomes 12.1 lakh | 503 days: 1.21^(252/503) − 1 = **10.020845%** |
+| 51 | 1 year, 10,000 at each check | days left at each check: 241, 220, 199, 178, 157, 136, 115, 94, 73, 52, 31, then 20 for March. At 10% a year: 10 lakh x 1.1^(251/252) + 10,000 x the sum of 1.1^(days/252) = **12,25,502.64**. A final 11,20,000 is exactly 0% |
+
+**N** = 1,000 x (49 x standard error)², because 1.96 / 0.04 = 49
+
+| # | Standard error | Working |
+|---|---|---|
+| 52 | 0.05 | 6.0025, so **7,000**. 0.04: 3.84, so 4,000, raised to **5,000**. 0.14: 47.06, so **48,000**. 0.15: 54.02, so 55,000, cut to **50,000**. 3/49: exactly 9, so **9,000** |
+
+**One history, prices flat at Rs 100, step 0, no new money or dividends, 2 years**
+
+| # | Working |
+|---|---|
+| 53 | From case 37: 9,983 units and 15.49 in cash, so 9,98,315.49 just before the final sale. Buying cost 1,684.51 in charges. Selling 500 units: 50.00 + 26.87 + 20 = 96.87, three times; 499 units: 49.90 + 26.82 + 20 = 96.72, 17 times; together 1,934.85. Final wealth **9,96,380.64**, charges **3,619.36**, tax 0, volatility 0, largest weight 50,000 / 9,98,315.49 = **5.00844%**, trades 20 + 20 = **40** |

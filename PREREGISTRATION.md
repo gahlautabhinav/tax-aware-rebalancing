@@ -361,3 +361,39 @@ Written before any of the 200 realism histories was simulated. No setting, limit
 9. **Turbulence:** months are ranked within each history by the market's daily volatility in that month. The top fifth is 24 of 120 months.
 10. **A few big winners:** share and market returns both leave out dividends, and a failed share counts as −100%.
 11. **Settings recovered:** the average return is the mean daily return over all shares still alive, counting a failure as −100%, turned into a yearly figure with the dividend added. Its standard error comes from the spread between histories. The failure rate is failures divided by the days at risk.
+
+### 2026-12-26: readings fixed while building the steps and the engine (P3)
+
+Written before the pilot, and before any comparison between steps was computed. No setting, step or verdict band changes.
+
+**Every check**
+1. **Decisions use the check day's closing prices**, and trades happen at them. Prices are rounded to paise, never below 1 paisa.
+2. **Placing money** is first planned in rupees and counts at face value in weights. Units are bought at the end of the check, so the day's purchases of a share are one order. Idle cash from earlier checks is placed together with the new money.
+3. **Leftover cash** can't buy a share sold that day. On the next trading day, whatever the delayed purchases leave over is used the same way, together with any idle cash.
+4. **Selling:** the largest holding goes first, and the portfolio's value is recalculated after each sale. Units sold are rounded down. A part of a share's sale pays the charges it adds to that share's sales of the day.
+5. **Dividends** are paid on the units held before that day's purchases.
+6. **Volatility** (for price impact and for *s*²) is the sample figure over 252 daily returns, up to and including today's. It uses simulated prices before they are rounded to paise.
+
+**Tax cash**
+
+7. Cash held back is not released before 21 March, even if a later loss cuts the bill. It can't be more than the sale or dividend brought in. The bill is paid from it first and then from other cash. Anything still unpaid waits for April.
+
+**Failures**
+
+8. A failure is booked on the next day the step trades or pays tax, always in the same tax year. Money waiting to buy a failed company goes back to cash. In the side check where the loss counts, it is short-term or long-term by the date of the failure.
+
+**Waiting and harvesting**
+
+9. **"In gain"** (step 4) compares today's price with the purchase cost, before sale charges.
+10. **Harvest test:** the value rebought is the sale value less sale charges. Its purchase charges use today's volatility and come on top of any money already meant for that share, including new money placed at the same check, because it is all bought as one order the next day. The real rebuy is also smaller by any tax held back.
+
+**Engine**
+
+11. **Gains are measured before sale charges**, as in the registered example. A real sale is still taxed on the gain after charges.
+12. Amounts are in whole units, rounded down. An excess of less than one unit at the 12th check costs nothing.
+13. Each sale in the calculation is charged as an order of its own, at today's volatility. Checks beyond the last year follow the same calendar, so the engine can't tell that the end is near. Its purchase of other shares is charged on the full amount sold.
+
+**Estimates and April**
+
+14. Charges estimated inside the harvest test and the engine are not rounded to paise. Charges really paid are.
+15. If tax is still owed in April after the new money, the largest holding is sold a few units at a time until it is covered. Each sale first holds back its own tax. No test run has needed this.

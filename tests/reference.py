@@ -1,6 +1,8 @@
 """Replays a run's log with the plain ledger, tax and cost modules, and accounts for every paisa on every day.
 
-The study's fast code shares nothing with those modules, so this is an independent check of it.
+This checks the accounting of each trade, not whether it was the right trade (test_whole_runs.py does that). The fast code
+has its own arithmetic but takes its rates and limits from those modules, and volatility comes from `prepare`, so a wrong
+constant would not show up here.
 """
 from taxstudy import costs
 from taxstudy.ledger import Ledger

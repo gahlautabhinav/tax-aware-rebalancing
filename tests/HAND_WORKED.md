@@ -106,9 +106,9 @@ Worked out from sections 3 to 6 of `PREREGISTRATION.md` before the code. Rs 10 l
 
 | # | Case | Working |
 |---|---|---|
-| 39 | Step 1 | first sale is the April check of year 2, on day 12, when the day-1 purchase is long-term. The gain is under 1,25,000, so no tax. 47,308.08 goes to the lowest: 1,700 lifts shares 3 to 19 to 50,000, then 2,400.42 each for 19 shares. Units bought: 23 or 24 each, then 18 more one at a time: 24 for shares 1 and 2, 25 for 3 to 18, 24 for 19. Cash 28.41 |
-| 40 | Step 2 | the weight is 9.5%, above 7%, so it sells at the next check. Short-term: 20.8% x 23,623.70 = 4,913.73 held back. 42,394.35 goes to the lowest: units 22, 22, then 23 for shares 3 to 7, then 22. Cash 23.01 |
-| 41 | Step 3, share 0 falls to 90, 10,000 arrives | share 0 is worth 45,000: 4,900 lifts it to 49,900, then 1,800 lifts 18 shares to 50,000, then 165.77 each. Units: 57 for share 0, 2, 2, then 3 for shares 3 to 12 and 2 for the rest. Cash 68.62. Step 2 would split the money equally |
+| 39 | Step 1 | first sale is the April check of year 2, on day 12, when the day-1 purchase is long-term. The gain is under 1,25,000, so no tax. 47,308.08 goes to the lowest: 1,700 lifts shares 3 to 19 to 50,000, then 2,400.42 each for 19 shares. Units bought: 23 or 24 each, then 18 more one at a time: 24 for shares 1 and 2, 25 for 3 to 18, 24 for 19. Cash 28.41, of which 0.77 was meant for the share being sold (idle cash is split equally first) and waits a day |
+| 40 | Step 2 | the weight is 9.5%, above 7%, so it sells at the next check. Short-term: 20.8% x 23,623.70 = 4,913.73 held back. 42,394.35 goes to the lowest: units 22, 22, then 23 for shares 3 to 7, then 22. Cash 23.01, 0.77 of it waiting in the same way |
+| 41 | Step 3, share 0 falls to 90, 10,000 arrives | share 0 is worth 45,000: 4,900 lifts it to 49,900, then 1,800 lifts 18 shares to 50,000, then 165.77 each. Units: 57 for share 0, 2, 2, then 3 for shares 3 to 12 and 2 for the rest. Cash 68.62. Step 2 splits the money equally: 5 units of share 0 and 4 of the others, leaving 1,952.00, which buys 21 more of the lowest, share 0. Units 26, then 4 |
 | 42 | Step 4, waiting | with the share at 200 it sells nothing until the April check of year 2, then sells the same 237 units as case 39, tax free |
 | 42b | Step 4, cap: share 0 goes to 400 | portfolio 11,48,315.49, weight 17.4%. 15% is 1,72,247.32, so 69 units are sold at once (27,600). STT 27.60. Volatility 18.898%, other charges 54.21. Gain 20,641.05, tax 4,293.34. Then it waits, though the weight is still above 7% |
 

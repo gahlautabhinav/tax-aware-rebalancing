@@ -11,6 +11,8 @@ import pytest
 from reference import replay
 from taxstudy.prices import DAY_1, MONTH, YEAR, Settings, simulate
 from taxstudy.rules import best_harvest, make_book, new_lot
+from taxstudy.core import CASH, OWED
+from taxstudy.run import _pay_owed
 from taxstudy.run import BUY, DIVIDEND, FAILED, MONEY, SELL, TAX, Case, check_row, play, prepare
 
 SEED = 3_000_001
@@ -44,7 +46,8 @@ def units(run, row):
 
 
 def cash(run, row):
-    return next(int(s[2]) for s in run.snaps if s[0] == row)
+    """Investable cash, with any waiting for tomorrow."""
+    return next(int(s[2] + s[4]) for s in run.snaps if s[0] == row)
 
 
 @pytest.mark.parametrize("step", STEPS)
@@ -93,7 +96,7 @@ def test_41_new_money_to_the_lowest():
     run = play(prepare(price), 3, case)
     assert units(run, april) == [57, 2, 2] + [3] * 10 + [2] * 7
     assert cash(run, april) == 6_862
-    assert max(units(play(prepare(price), 2, case), april)) < 10
+    assert units(play(prepare(price), 2, case), april) == [26] + [4] * 19
 
 
 @pytest.mark.parametrize("step", [4, 5, 6])
@@ -113,13 +116,20 @@ def test_42b_cap(step):
 
 
 def test_wait_stops_at_the_first_short_term_gain():
-    """Two purchases: the first long-term. Only the first may be sold."""
+    """In April of year 2 the day-1 and April purchases are long-term. The May one is short-term and in gain."""
     price = flat()
     price[DAY_1 + 4:DAY_1 + 40, 0] = 50  # new money goes to share 0 in April and May
-    price[DAY_1 + 200:, 0] = 300
+    price[DAY_1 + 40:DAY_1 + 200, 0] = 102  # a small gain, so it must wait; at 100 it would be a loss and could go
+    price[DAY_1 + 200:, 0] = 1_000
     run = play(prepare(price), 4, replace(QUIET, monthly=0.01, cap=100))
+    at_a_loss = price.copy()
+    at_a_loss[DAY_1 + 40:DAY_1 + 200, 0] = 100
+    assert entries(play(prepare(at_a_loss), 4, replace(QUIET, monthly=0.01, cap=100)), SELL, JUNE)
+    assert not entries(run, SELL, JUNE)
     sold = entries(run, SELL)
-    assert sold[0][:2] == [0, 500] and entries(run, SELL, APRIL_2)
+    april = units(run, check_row(1, 0))[0]
+    assert april > 100 and units(run, check_row(1, 1))[0] > 100
+    assert entries(run, SELL, APRIL_2) == [sold[0]] and sold[0][:2] == [0, 500 + april]
 
 
 def book_with(units, cost, *, long, st=0, lt=0, other=30 * 10_000_000):
@@ -146,6 +156,21 @@ def test_44_harvest_gains():
 def test_45_unusable_loss_is_left_alone():
     book, row = book_with(1_000, 10_007_000, long=False)
     assert best_harvest(book, 0, row, 5_000, 0.0, False)[1] == 0
+
+
+def test_tax_still_owed_in_april():
+    """Cash first, then the largest holding, and only as many units as it takes."""
+    price, calm = np.array([10_000, 10_000]), np.zeros(2)
+    for cash_in, sold in ((60_000, 0), (20_000, 3)):  # owed 500.00; 200.00 leaves 300.00: 3 units don't cover charges
+        book = make_book(2, 5, 30 * 10_000_000, True)
+        new_lot(book, 0, 0, 50, 600_000)
+        new_lot(book, 1, 0, 80, 960_000)
+        book.worth[:] = 500_000, 800_000
+        book.money[CASH], book.money[OWED] = cash_in, 50_000
+        _pay_owed(book, YEAR, np.array([True, True]), price, calm)
+        assert book.money[OWED] == 0 and book.money[CASH] >= 0
+        assert book.units[0] == 50 and 80 - book.units[1] == (sold and sold + 1)
+        assert book.worth[1] == book.units[1] * 10_000
 
 
 # Calendar

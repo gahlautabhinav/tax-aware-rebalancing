@@ -180,13 +180,13 @@ def slow_engine(year, month, price, volatility, variance, worth, total, alive, n
 def test_engine_matches_a_plain_version(block):
     rng = np.random.default_rng(3_000_101 + block)
     now_count = later_count = 0
-    for _ in range(150):
+    for _ in range(500):
         row, price, lots, now, carry, other, dividends = random_state(rng)
         year, month = (row - DAY_1) // YEAR + 1, (row - DAY_1) % YEAR // 21
         worth = sum(n for _, n, _ in lots) * price
         alive = int(rng.integers(5, 25))
-        total = worth * alive / rng.uniform(1.02, 3)
-        volatility, variance = rng.uniform(0, 0.05), rng.uniform(0.02, 0.4)
+        total = worth * alive / rng.uniform(1.02, 1.6)
+        volatility, variance = rng.uniform(0, 0.05), rng.uniform(0.005, 0.2)
         new_money, caution = int(rng.choice([0, total * 0.01])), float(rng.choice([2, 3, 5]))
         plans = [[int(x) for x in rng.integers(-LAKH, LAKH, 2)] for _ in range(2)] if rng.random() < 0.5 else [[0, 0], [0, 0]]
         carried = merged(carry)

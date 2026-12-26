@@ -68,7 +68,7 @@ def merged(carry, year=20):
     return tuple(Loss(y, long, amount) for (y, long), amount in sums.items())
 
 
-def slow_benefit(q, row, price, volatility, lots, now, carried, other, dividends):
+def slow_benefit(q, row, price, volatility, lots, now, carried, other, dividends, waiting):
     value, left, st, lt = q * price, q, 0.0, 0.0
     sale_stt = value * costs.STT
     sale = value * (RATE + volatility * (value / costs.DAILY_TRADING) ** 0.5) + costs.DEPOSITORY
@@ -83,7 +83,10 @@ def slow_benefit(q, row, price, volatility, lots, now, carried, other, dividends
     before = slow_year(20, other, now, carried, dividends)
     after = slow_year(20, other, (round(now[0] + st), round(now[1] + lt)), carried, dividends)
     again = value - sale_stt - sale
-    buy = again * (costs.STT + RATE + costs.STAMP_DUTY + volatility * (max(again, 0) / costs.DAILY_TRADING) ** 0.5)
+    # Bought back tomorrow in one order with the money already meant for this share.
+    whole, part = (v * (costs.STT + RATE + costs.STAMP_DUTY + volatility * (max(v, 0) / costs.DAILY_TRADING) ** 0.5)
+                   for v in (waiting + again, waiting))
+    buy = whole - part
     return (before.tax - after.tax + 0.13 * (st + lt) - 0.13 * (after.used - before.used) - sale_stt - sale - buy
             - 0.0078 * again), st + lt
 
@@ -97,7 +100,9 @@ def test_harvest_search_finds_the_best_quantity(block):
         volatility = rng.uniform(0, 0.06)
         carried = merged(carry)
         book = fast_book(lots, now, carry, other, dividends)
-        table = [slow_benefit(q, row, price, volatility, lots, now, carried, other, dividends)
+        book.plan[0], book.later[0] = (int(x) for x in rng.integers(0, 50 * LAKH, 2) * (rng.random(2) < 0.5))
+        waiting = int(book.plan[0] + book.later[0])
+        table = [slow_benefit(q, row, price, volatility, lots, now, carried, other, dividends, waiting)
                  for q in range(1, sum(n for _, n, _ in lots) + 1)]
         for only_losses in (False, True):
             best = max((b for b, gain in table if not only_losses or gain < 0), default=0)

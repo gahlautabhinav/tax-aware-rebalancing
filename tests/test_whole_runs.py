@@ -41,7 +41,7 @@ def test_same_trades_as_the_plain_version(settings, case, step):
             trades[row, share][kind == BUY] += units
     different = sorted(k for k in {*trades, *slow.trades} if tuple(trades.get(k, (0, 0))) != slow.trades.get(k, (0, 0)))
     assert not different, f"first different trade (row, share): {different[0]}"
-    cash = {row: (free + held + later, held) for row, _, free, held, later, _, _ in fast.snaps.tolist()}
+    cash = {row: (free + held + later, held) for row, _, free, held, later, *_ in fast.snaps.tolist()}
     different = [row for row in cash if row in slow.cash and cash[row] != slow.cash[row]]
     assert not different, f"cash first differs on row {different[0]}"
     assert len(slow.cash) >= 13 * settings["years"]

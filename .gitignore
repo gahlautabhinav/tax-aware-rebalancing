@@ -16,6 +16,9 @@ graphify-out/
 # raw research notes; cited findings go into docs/ when ready
 research/
 
+# finished blocks of the study; its tables go to results/
+runs/
+
 # private scripts for checking real prices; not part of the study
 tools/
 

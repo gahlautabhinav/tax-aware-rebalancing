@@ -4,6 +4,8 @@ from typing import NamedTuple
 
 import numpy as np
 
+from taxstudy.freeze import check_seed
+
 MONTH, YEAR = 21, 252  # trading days
 DAY_1 = 3 * YEAR  # row of the first study day: three years of prices come before it
 DISCARDED = 1_000
@@ -34,6 +36,7 @@ class Paths(NamedTuple):
 
 
 def simulate(seed, settings):
+    check_seed(seed)
     s = settings
     own_variance = s.share_volatility ** 2 - s.market_volatility ** 2
     if s.years < 1 or s.shares < 1 or own_variance < 0 or not 0 <= s.failure < 1:

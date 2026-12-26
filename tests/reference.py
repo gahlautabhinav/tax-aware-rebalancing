@@ -11,7 +11,7 @@ from taxstudy.run import BUY, DIVIDEND, FAILED, MONEY, SELL, TAX
 from taxstudy.tax import settle
 
 
-def replay(run, market, case):
+def replay(run, market, case, daily=None):
     price, shares = market.price, market.price.shape[1]
     book, carried = Ledger(shares), ()
     quantity, cash = [0] * shares, 0
@@ -19,7 +19,7 @@ def replay(run, market, case):
     held = owed = 0
     year, sums = 1, dict(st_gain=0, st_loss=0, lt_gain=0, lt_loss=0, dividends=0)
     today = {}  # share: units and charges sold so far today
-    log, at, snaps = run.log.tolist(), 0, {int(row): snap for row, *snap in run.snaps.tolist()}
+    log, at, snaps = run.log.tolist(), 0, {int(row): snap for row, *snap, _ in run.snaps.tolist()}
 
     def settled():
         return settle(year, case.other, carried, surcharge=case.surcharge, **sums)
@@ -33,7 +33,17 @@ def replay(run, market, case):
             moves += sum(q * int(price[row, i] - price[row - 1, i]) for i, q in enumerate(quantity) if q)
         today.clear()
         bought = set()
+        came_in, measured = money, False
+
+        def measure():
+            values = [q * int(price[row, i]) for i, q in enumerate(quantity)]
+            wealth = cash + sum(values) - owed - settled().portfolio_tax
+            daily.append((wealth, money - came_in, max(values) / (sum(values) + cash - held) if any(values) else 0))
+
         while at < len(log) and log[at][0] == row:
+            if daily is not None and row == len(price) - 1 and not measured and log[at][1] in (SELL, TAX):
+                measure()
+                measured = True
             _, kind, share, units, value, stt, other, hold = log[at]
             at += 1
             if kind == MONEY:
@@ -97,6 +107,8 @@ def replay(run, market, case):
             assert free + reserve + later == cash
             assert short == owed and reserve == held
             assert largest == max(q * int(price[row, i]) for i, q in enumerate(quantity))
+        if daily is not None and not measured:
+            measure()
         assets = cash + sum(q * int(price[row, i]) for i, q in enumerate(quantity) if q)
         assert assets == money + moves + dividends - charges - taxes, f"money lost or found on row {row}"
     assert at == len(log) and not any(quantity) and owed == 0

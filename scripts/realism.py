@@ -11,9 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
+from taxstudy.freeze import REALISM, REALISM_HISTORIES, unlock
 from taxstudy.prices import DAY_1, MONTH, YEAR, Settings, simulate
 
-FIRST_SEED, HISTORIES = 2_000_001, 200
+FIRST_SEED, HISTORIES = REALISM[0], REALISM_HISTORIES
 
 
 def autocorrelation(x, lag):
@@ -139,7 +140,7 @@ def main():
         print("ran")
         return
     sys.stdout.reconfigure(encoding="utf-8")
-    seeds = range(FIRST_SEED, FIRST_SEED + HISTORIES)
+    seeds = unlock("realism")
     rows = judge([measure(simulate(seed, Settings())) for seed in seeds], Settings())
     text = "\n".join([
         "# Realism checks", "",

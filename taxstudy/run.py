@@ -43,7 +43,9 @@ class Market(NamedTuple):
 
 class Run(NamedTuple):
     log: np.ndarray  # row, kind, share, units, value, STT, other charges, tax held back
-    snaps: np.ndarray  # row, shares, investable cash, held for tax, waiting to be rebought, tax owed, largest share
+    # row, shares, investable cash, held for tax, waiting to be rebought, tax owed, largest share, this year's tax so far.
+    # The last day has two: before the final sale and after the tax.
+    snaps: np.ndarray
 
 
 def prepare(price):
@@ -100,7 +102,7 @@ def play(market, step, case, log=True):
     years = (rows - DAY_1) // YEAR
     events = 1 + 25 * years
     book = make_book(shares, 24 * years + 2, case.other, case.surcharge, events * (3 * shares + 4) if log else 0)
-    snaps = np.zeros((events, 7), np.int64)
+    snaps = np.zeros((events + 1, 8), np.int64)
     used = _play(book, market, step, years, case.amount, round(case.amount * case.monthly), float(case.caution),
                  case.dividend, case.failed_loss_counts, float(case.line), float(case.line if case.down_to_line else 1),
                  float(case.cap), snaps)
@@ -164,6 +166,7 @@ def _play(book, market, step, years, amount, new_money, caution, dividend, faile
         row = DAY_1 + year * YEAR - 1  # the last day of March
         alive = _start_day(book, market, row, failed_loss_counts)
         if year == years:
+            used = _snap(book, row, price[row], snaps, used)
             for i in np.flatnonzero(alive):
                 if book.units[i]:
                     money[CASH] += sell(book, row, i, book.units[i], price[row, i], volatility[row, i])
@@ -262,5 +265,5 @@ def _snap(book, row, price, snaps, used):
     values = book.units * price
     s = snaps[used]
     s[0], s[1], s[2], s[3] = row, values.sum(), book.money[CASH], book.money[HELD]
-    s[4], s[5], s[6] = book.later.sum(), book.money[OWED], values.max()
+    s[4], s[5], s[6], s[7] = book.later.sum(), book.money[OWED], values.max(), book.year[TAX_SO_FAR]
     return used + 1

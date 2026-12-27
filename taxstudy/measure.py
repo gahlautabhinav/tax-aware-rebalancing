@@ -14,6 +14,7 @@ from taxstudy.prices import DAY_1
 FIGURES = ("final wealth", "before the final sale", "yearly volatility", "largest weight", "tax", "charges", "trades")
 RESAMPLES, RESAMPLE_SEED = 2_000, 4_000_001
 BANDS = ("loss", "tie", "small gain", "win")
+RUIN = 1e200
 
 
 @njit(cache=True)
@@ -76,14 +77,14 @@ def payments(amount, monthly, years):
 
 
 def usefulness(wealth, caution):
-    """Wealth^(1 - caution). An empty portfolio counts as (almost) infinitely bad."""
+    """Wealth^(1 - caution). Ending with nothing is infinitely bad: RUIN stands for that, and survives averaging."""
     wealth = np.asarray(wealth, dtype=float)
-    return np.where(wealth > 0, np.maximum(wealth, 1e-9) ** (1 - caution), 1e200)
+    return np.where(wealth > 0, np.maximum(wealth, 1e-9) ** (1 - caution), RUIN)
 
 
 def guaranteed(average, caution):
     """The certain amount as good as an average usefulness. Constant relative risk aversion, caution above 1."""
-    return np.asarray(average) ** (1 / (1 - caution))
+    return np.where(np.asarray(average) > 1e100, 0.0, np.asarray(average) ** (1 / (1 - caution)))
 
 
 def yearly(amount, paid):
@@ -100,7 +101,7 @@ def yearly(amount, paid):
         growth = np.maximum(growth - change, -600)
         if np.all(np.abs(change) < 1e-13) or np.all(growth == -600):
             break
-    return np.expm1(growth) * 100
+    return np.where(np.asarray(amount) > 0, np.expm1(growth) * 100, -100.0)
 
 
 def resampled(columns):

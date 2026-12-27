@@ -41,8 +41,8 @@ def _table(entry):
     for r in entry["steps"]:
         money = [f"{r[k] / LAKH:.2f}" for k in ("guaranteed amount", "average final wealth", "median final wealth",
                                                 "worst 5%", "before the final sale")]
-        change = f"{r['gap']:+.3f} ({r['low']:+.3f} to {r['high']:+.3f})" if "gap" in r else ""
-        lines.append(" | ".join(["| " + r["step"], f"{r['% a year']:.3f}", change, r.get("band", ""), *money,
+        change = f"{r['gap']:+.4f} ({r['low']:+.4f} to {r['high']:+.4f})" if "gap" in r else ""
+        lines.append(" | ".join(["| " + r["step"], f"{r['% a year']:.4f}", change, r.get("band", ""), *money,
                                  f"{r['yearly volatility']:.1%}", f"{r['largest weight']:.1%}", f"{r['tax'] / LAKH:.2f}",
                                  f"{r['charges'] / LAKH:.2f}", f"{r['trades']:.0f} |"]))
     return lines
@@ -52,12 +52,12 @@ def write(name, plan, data, folder):
     found = results(plan, data)
     lines = [f"# {'Main run' if name == 'main' else 'Side checks'}", "",
              f"{len(data):,} simulated histories, made by `scripts/study.py {name}`. Amounts in Rs lakh. Not tax or "
-             "investment advice.", ""]
+             "investment advice. Bands are judged on 6 decimals, not on the 4 shown.", ""]
     if name == "main":
         entry = next(e for e in found if e["case"] == "Rs 10 lakh" and e["new money"] and e["caution"] == 3)
         r = entry["steps"][7]
-        lines += [f"**Main comparison, step 7 against step 6: {verdict(r['low'], r['high'])}.** Gap {r['gap']:+.3f}% a "
-                  f"year, 95% interval {r['low']:+.3f} to {r['high']:+.3f}.", "",
+        lines += [f"**Main comparison, step 7 against step 6: {verdict(r['low'], r['high'])}.** Gap {r['gap']:+.4f}% a "
+                  f"year, 95% interval {r['low']:+.4f} to {r['high']:+.4f}.", "",
                   "Every other band is a description, not a verdict.", ""]
     else:
         lines += ["None of these can replace the main result. Bands are descriptions, not verdicts.", ""]

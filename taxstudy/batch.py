@@ -4,9 +4,13 @@ A block is one file, written in full or not at all. Every history is worked out 
 workers nor a stop can change a result. A folder belongs to one version of the code.
 """
 import hashlib
+import io
 import os
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 from dataclasses import replace
+from functools import partial
 from itertools import groupby
 from multiprocessing import get_context
 from typing import NamedTuple
@@ -98,12 +102,41 @@ def _start(purpose):
 def _block(work):
     plan, seeds, path, rehearsal = work
     block = np.array([figures(seed, plan) for seed in seeds])
-    if rehearsal:
-        block = disguised(block)
-    part = f"{path}.{os.getpid()}.part"
+    _save(path, seeds, disguised(block) if rehearsal else block)
+
+
+def _seal(seeds, data):
+    return hashlib.sha256(f"{seeds[0]} to {seeds[-1]}".encode() + data).digest()
+
+
+def _save(path, seeds, block):
+    """A checksum that also covers the seeds, then the figures. The file gets its name only once it is safely on disk."""
+    data = io.BytesIO()
+    np.save(data, block)
+    part = path.with_name(f"{path.name}.{os.getpid()}.part")
     with open(part, "wb") as f:
-        np.save(f, block)
-    os.replace(part, path)
+        f.write(_seal(seeds, data.getvalue()) + data.getvalue())
+        f.flush()
+        os.fsync(f.fileno())
+    for tries in range(20, -1, -1):
+        try:
+            return os.replace(part, path)
+        except PermissionError:  # on Windows, while another program has the file open
+            if not tries:
+                raise
+            time.sleep(0.5)
+
+
+def _read(path, seeds, plan):
+    """The figures of a block, or None if it is missing or not exactly what was saved for these seeds."""
+    if not path.exists():
+        return None
+    whole = path.read_bytes()
+    if whole[:32] != _seal(seeds, whole[32:]):
+        return None
+    block = np.load(io.BytesIO(whole[32:]), allow_pickle=False)
+    good = block.shape == (len(seeds), len(plan.entries), len(plan.runs), len(FIGURES)) and np.isfinite(block).all()
+    return block if good else None
 
 
 def _files(seeds, folder):
@@ -111,31 +144,35 @@ def _files(seeds, folder):
     return [(part, folder / f"{part[0]:07}-{part[-1]:07}.npy") for part in parts]
 
 
-def run(name, seeds, folder, workers=2, say=print):
+def run(name, seeds, folder, workers=2, say=partial(print, flush=True)):
     """Work out every block that isn't there yet. Test seeds make it a rehearsal, which saves only made-up figures."""
     plan, rehearsal = PLANS[name], seeds[0] in TEST
     folder.mkdir(parents=True, exist_ok=True)
     files = _files(seeds, folder)
-    todo = [(plan, part, str(path), rehearsal) for part, path in files if not path.exists()]
+    todo = [(plan, part, path, rehearsal) for part, path in files if _read(path, part, plan) is None]
     say(f"{name}: {len(seeds):,} histories in {len(files)} blocks, {len(files) - len(todo)} already done")
     if not todo:
         return
     figures(TEST[0], Plan(plan.entries[:1], plan.cautions))  # compiles once, before the workers start
     began = time.perf_counter()
-    with get_context("spawn").Pool(workers, _start, (None if rehearsal else name,)) as pool:
-        for k, _ in enumerate(pool.imap_unordered(_block, todo), 1):
+    pool = ProcessPoolExecutor(workers, get_context("spawn"), _start, (None if rehearsal else name,))
+    try:
+        for k, block in enumerate(as_completed([pool.submit(_block, work) for work in todo]), 1):
+            block.result()
             left = (time.perf_counter() - began) / k * (len(todo) - k)
             say(f"{name}: {k} of {len(todo)} blocks, about {left / 3600:.1f} hours left")
+    except BrokenProcessPool:
+        raise Refused("a worker stopped (out of memory, or the code changed). Finished blocks are kept: run it again") from None
+    finally:
+        pool.shutdown(cancel_futures=True)
 
 
 def load(name, seeds, folder):
     """All figures: a row per history, then as in `figures`. Refuses while any block is missing."""
     plan, blocks = PLANS[name], []
     for part, path in _files(seeds, folder):
-        if not path.exists():
-            raise Refused(f"not finished: {path.name} is missing")
-        block = np.load(path, allow_pickle=False)
-        if block.shape != (len(part), len(plan.entries), len(plan.runs), len(FIGURES)) or not np.isfinite(block).all():
-            raise Refused(f"damaged: delete {path.name} and start again")
+        block = _read(path, part, plan)
+        if block is None:
+            raise Refused(f"not finished: {path.name} is missing or damaged. Run it again")
         blocks.append(block)
     return np.concatenate(blocks)

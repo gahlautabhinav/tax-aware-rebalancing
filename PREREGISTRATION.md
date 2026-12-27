@@ -420,7 +420,7 @@ Written before any wealth was compared between steps. No setting, step or verdic
 
 9. **Wealth just before the final sale:** shares at the last day's closing prices, plus all cash, less tax still unpaid and less this year's tax on gains and dividends already received. The charges and tax of the final sale are not taken off.
 10. **Worst 5%:** the average final wealth of the 5% of histories that end lowest, their number rounded up.
-11. **Yearly volatility:** the standard deviation of daily returns x sqrt(252), from day 1 to the last day, before the final sale. Each day's wealth is measured as in item 9. New money is taken off on the day it arrives, so it doesn't count as a return.
+11. **Yearly volatility:** the standard deviation of daily returns x sqrt(252), from day 1 to the last day, before the final sale. It divides by the number of returns less one. Each day's wealth is measured as in item 9. New money is taken off on the day it arrives, so it doesn't count as a return. A return is left out if the day before ended with nothing. Where a failed company's loss counts, the tax it saves appears on the day the failure is booked (item 8 of the entry before this one).
 12. **Largest single-share weight:** the highest weight of any company at any day's close, before the final sale. Weight is as defined in section 6, so cash held back for tax is left out. Cash waiting to be spent the next day is included.
 13. **Tax and charges paid** are totals over the whole period, final sale included. Charges are STT plus all other charges, price impact included.
 14. **Number of trades:** all buying of one share on one day is one trade, and so is all selling. Day 1 and the final sale count.
@@ -428,3 +428,8 @@ Written before any wealth was compared between steps. No setting, step or verdic
 **Side checks**
 
 15. They run at caution level 3 only, because each changes one setting from the main case.
+16. **The 10-hour limit** is elapsed time for all side checks together with two workers on the author's laptop, including measuring, saving and making the tables.
+
+**Judging the predictions**
+
+17. The predictions in section 10 are compared with the measured gaps, without intervals. "Step 0 gains on every other step" means that each other step's lead over step 0, in % a year, is smaller than in the main case. "The reverse" means it is larger. "Step 3 adds almost nothing" means its gap lies in the tie band.

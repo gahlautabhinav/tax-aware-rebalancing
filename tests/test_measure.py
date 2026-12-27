@@ -30,7 +30,10 @@ def test_47_to_49_guaranteed_amount(caution, expected):
 
 def test_nothing_left_is_worth_nothing():
     whole, rate, drawn = rates(np.array([[0.0], [LAKH], [2.0 * LAKH]]), [3], MAIN)
-    assert whole[0] < 1 and rate[0] == pytest.approx(-100, abs=1e-6) and np.isfinite(drawn).all()
+    assert whole[0] == 0 and rate[0] == -100 and np.isfinite(drawn).all()
+    assert 0 < (drawn == -100).mean() < 1  # some draws miss the ruined history
+    whole, rate, drawn = rates(np.zeros((3, 1)), [5], NO_NEW)
+    assert whole[0] == 0 and rate[0] == -100 and (drawn == -100).all()
 
 
 def test_50_yearly_without_new_money():
@@ -165,10 +168,24 @@ def test_figures_worked_out_a_second_way(step):
         assert not wrong, "figures that differ, by position"
 
 
+def test_tax_still_unpaid():
+    """A made-up log: 100 in cash on day 1, 10 owed from day 11, 20 due before the final sale."""
+    price, first, last = np.zeros((DAY_1 + YEAR, 1), np.int64), DAY_1, DAY_1 + YEAR - 1
+    log = np.array([[first, 5, -1, 0, 0, 0, 0, 0]])[:0]
+    for cash, final in ((3, 0), (12, 4)):
+        snaps = np.array([[first, 0, 100, 0, 0, 0, 0, 0], [first + 10, 0, 100, 0, 0, 10, 0, 0],
+                          [last, 0, 60, 30, 10, 10, 0, 20], [last, 0, cash, 0, 0, 8, 0, 0]])
+        found = outcome(price, log, snaps)
+        returns = [0] * 9 + [-0.1] + [0] * 240 + [70 / 90 - 1]
+        assert found[:2].tolist() == [final, 70]
+        assert found[2] == pytest.approx(np.std(returns, ddof=1) * YEAR ** 0.5) and found[3:].tolist() == [0, 0, 0, 0]
+
+
 def test_shown_beside():
     figures = np.column_stack([np.arange(1.0, 42), *[np.arange(41.0) * k for k in range(1, 7)]])[::-1]
+    figures[0, 0] = 451
     shown = beside(figures)
-    assert shown["average final wealth"] == shown["median final wealth"] == 21
+    assert (shown["average final wealth"], shown["median final wealth"]) == (31, 21)
     assert shown["worst 5%"] == 2  # 41 / 20 rounds up to 3 histories: 1, 2 and 3
     assert [shown[k] for k in list(shown)[3:]] == [20, 40, 60, 80, 100, 120]
     assert list(shown)[3:] == ["before the final sale", "yearly volatility", "largest weight", "tax", "charges", "trades"]

@@ -38,12 +38,16 @@ def error_of(seeds):
 
 
 def pilot(rehearse=None):
-    if rehearse:
+    if rehearse is not None:
         began = time.perf_counter()
         error_of(freeze.TEST[:rehearse])
         print(f"{rehearse} test histories took {time.perf_counter() - began:.1f} seconds")
         return
-    record = freeze.pilot_record(error_of(freeze.unlock("pilot")))
+    seeds, code = freeze.unlock("pilot"), freeze.fingerprint()
+    record = freeze.pilot_record(error_of(seeds))
+    freeze.check_code(freeze.ROOT)
+    if record["code"] != code:
+        raise freeze.Refused("the code changed while the pilot was running, so nothing was saved")
     (freeze.ROOT / freeze.N_FILE).write_bytes((json.dumps(record, indent=1) + "\n").encode())
     print(f"Standard error of the main gap: {record['standard_error']}% a year")
     print(f"N: {record['histories']:,}")
@@ -51,7 +55,7 @@ def pilot(rehearse=None):
 
 def main(words=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rehearse", type=int)
+    parser.add_argument("--rehearse", type=freeze.count)
     options = parser.parse_args(words)
     warnings.simplefilter("ignore")
     np.seterr(all="ignore")

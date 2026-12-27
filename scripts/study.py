@@ -30,11 +30,11 @@ def rehearse(name, histories, workers):
 def main(words=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("name", choices=("main", "side"))
-    parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--rehearse", type=int)
+    parser.add_argument("--workers", type=freeze.count, default=2)
+    parser.add_argument("--rehearse", type=freeze.count)
     options = parser.parse_args(words)
     try:
-        if options.rehearse:
+        if options.rehearse is not None:
             rehearse(options.name, options.rehearse, options.workers)
             return
         seeds = freeze.unlock(options.name)

@@ -18,7 +18,8 @@ STUDY, PILOT = range(1, 1_000_001), range(1_000_001, 2_000_001)
 REALISM, TEST = range(2_000_001, 3_000_001), range(3_000_001, 4_000_001)
 PILOT_HISTORIES, REALISM_HISTORIES = 1_000, 200
 SIDE_HISTORIES = 5_000  # 2,000 if the side checks had been expected to take over 10 hours; timed on test seeds
-CODE = ("taxstudy", "scripts", "pyproject.toml")
+CODE = ("taxstudy", "scripts/pilot.py", "scripts/study.py", "pyproject.toml")  # everything that can change a result
+TESTING = ("PYTEST_CURRENT_TEST", "TAXSTUDY_TESTS")  # the second is set by tests/conftest.py, also for subprocesses
 N_FILE = "results/pilot.json"
 
 _open = range(0)
@@ -26,6 +27,13 @@ _open = range(0)
 
 class Refused(Exception):
     """A run that may not start."""
+
+
+def count(text):
+    """A command-line number. Zero must not look like a missing option, which would start the registered run."""
+    if (number := int(text)) < 1:
+        raise ValueError
+    return number
 
 
 def check_seed(seed):
@@ -36,35 +44,46 @@ def check_seed(seed):
 def unlock(purpose):
     """Open the seeds of a run and return them, or refuse. Never from a test."""
     global _open
-    if "pytest" in sys.modules or "PYTEST_CURRENT_TEST" in os.environ:
+    if "pytest" in sys.modules or any(name in os.environ for name in TESTING):
         raise Refused("tests may only use test seeds")
+    _open = seeds_for(purpose, ROOT)
+    return _open
+
+
+def seeds_for(purpose, root):
+    """The seeds of a run, if it may start now."""
     if purpose == "realism":
-        seeds = REALISM[:REALISM_HISTORIES]
-    elif purpose == "pilot":
-        check_code(ROOT)
-        if (ROOT / N_FILE).exists():
+        return REALISM[:REALISM_HISTORIES]
+    if purpose == "pilot":
+        check_code(root)
+        if (root / N_FILE).exists():
             raise Refused(f"the pilot has already been run: see {N_FILE}")
-        seeds = PILOT[:PILOT_HISTORIES]
-    elif purpose in ("main", "side"):
-        n, side = committed_n(ROOT)
-        seeds = STUDY[:n if purpose == "main" else side]
-    else:
-        raise ValueError(purpose)
-    _open = seeds
-    return seeds
+        return PILOT[:PILOT_HISTORIES]
+    main, side = committed_n(root)
+    return STUDY[:{"main": main, "side": side}[purpose]]
 
 
 def fingerprint(root=ROOT):
     """Changes when any code or setting of the study changes. Line endings don't count."""
-    files = [root / "pyproject.toml", *(f for folder in ("taxstudy", "scripts") for f in (root / folder).rglob("*.py"))]
-    parts = sorted((f.relative_to(root).as_posix(), f.read_bytes().replace(b"\r\n", b"\n")) for f in files)
-    return hashlib.sha256(repr(parts).encode()).hexdigest()[:16]
+    return hashlib.sha256(repr(sorted(_on_disk(root).items())).encode()).hexdigest()[:16]
+
+
+def _on_disk(root):
+    files = [*(root / "taxstudy").rglob("*.py"), *(root / name for name in CODE[1:])]
+    return {f.relative_to(root).as_posix(): f.read_bytes().replace(b"\r\n", b"\n") for f in files}
 
 
 def check_code(root):
     """The code must be exactly what is committed, with the pinned packages."""
-    if changed := _git(root, "status", "--porcelain", "--untracked-files=all", "--", *CODE).strip():
-        raise Refused("the code is changed or not committed:\n" + changed)
+    names = [name for name in _git(root, "ls-tree", "-r", "--name-only", "HEAD", "--", *CODE).decode().split("\n")
+             if name.endswith((".py", ".toml"))]
+    committed = {name: _git(root, "show", f"HEAD:{name}").replace(b"\r\n", b"\n") for name in names}
+    here = _on_disk(root)  # compared file by file, so nothing hidden from `git status` gets past
+    if changed := sorted(name for name in {*here, *committed} if here.get(name) != committed.get(name)):
+        raise Refused("the code is changed or not committed: " + ", ".join(changed))
+    # The root comes first when Python looks for a module, so a stray file there could replace a real one.
+    if stray := sorted(f.name for f in root.iterdir() if f.suffix in (".py", ".pyd") or f.name in ("numpy", "numba", "llvmlite")):
+        raise Refused("remove from the main folder: " + ", ".join(stray))
     pins = re.findall(r'"(\w+)==([\w.]+)"', (root / "pyproject.toml").read_text(encoding="utf-8"))
     for name, wanted in pins:
         if version(name) != wanted:
@@ -80,6 +99,8 @@ def committed_n(root):
         raise Refused(f"N is not committed: there is no {N_FILE} in the last commit") from None
     if not (root / N_FILE).exists() or json.loads((root / N_FILE).read_text(encoding="utf-8")) != committed:
         raise Refused(f"{N_FILE} differs from the committed one")
+    if len(_git(root, "log", "--format=%h", "--", N_FILE).split()) != 1:
+        raise Refused(f"{N_FILE} was committed more than once: N is fixed by one pilot")
     if committed != pilot_record(committed["standard_error"], root):
         raise Refused("the code or N has changed since the pilot")
     return committed["histories"], committed["side_check_histories"]
@@ -98,4 +119,4 @@ def histories_needed(standard_error):
 
 
 def _git(root, *words):
-    return subprocess.run(["git", "-C", str(root), *words], check=True, capture_output=True, encoding="utf-8").stdout
+    return subprocess.run(["git", "-C", str(root), *words], check=True, capture_output=True).stdout

@@ -1,0 +1,82 @@
+# The registered side checks (PREREGISTRATION.md, section 9) on a GitHub runner. Started by hand only.
+#
+# Every start first works out nine blocks of TEST histories, saved as made-up figures that change if any real figure
+# changes, and compares them with the same blocks from the author's laptop. The registered run starts only if all are
+# equal. Windows, because Linux gives slightly different last digits.
+name: Side checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      registered:
+        description: Start the registered side checks after the test
+        type: boolean
+        default: false
+      continue_from:
+        description: Id of a stopped registered run whose finished blocks to go on from
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  actions: read  # to fetch the blocks of a stopped run
+
+concurrency: side-checks
+
+jobs:
+  side:
+    runs-on: windows-2025
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # the guard reads the history and the tag p3-frozen-2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6 numba==0.68.1
+
+      - name: Rehearse on test histories
+        timeout-minutes: 50
+        run: time python .github/rehearse_side.py
+      - name: Compare with the laptop, byte for byte
+        run: tr -d '\r' < .github/side_rehearsal.sha256 | sha256sum -c -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: rehearsal-${{ github.run_attempt }}
+          path: rehearsal
+
+      - name: Fetch the finished blocks of a stopped run
+        if: inputs.registered && inputs.continue_from != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: side-blocks-*
+          merge-multiple: true
+          path: runs
+          run-id: ${{ inputs.continue_from }}
+          github-token: ${{ github.token }}
+      - name: The registered side checks
+        if: inputs.registered
+        timeout-minutes: 290  # with the test, below the job's limit, so that the blocks can still be saved
+        run: python -m scripts.study side --workers 2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always() && inputs.registered
+        with:
+          name: side-blocks-${{ github.run_attempt }}
+          path: runs
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always() && inputs.registered
+        with:
+          name: side-results-${{ github.run_attempt }}
+          path: |
+            results/side.md
+            results/side.json
+          retention-days: 90

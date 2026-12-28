@@ -10,8 +10,8 @@ import pytest
 
 from reference import replay
 from taxstudy.prices import DAY_1, MONTH, YEAR, Settings, simulate
-from taxstudy.rules import best_harvest, make_book, new_lot
-from taxstudy.core import CASH, OWED
+from taxstudy.rules import best_harvest, harvest, make_book, new_lot
+from taxstudy.core import CASH, OWED, note
 from taxstudy.run import _pay_owed
 from taxstudy.run import BUY, DIVIDEND, FAILED, MONEY, SELL, TAX, Case, check_row, play, prepare
 
@@ -156,6 +156,35 @@ def test_44_harvest_gains():
 def test_45_unusable_loss_is_left_alone():
     book, row = book_with(1_000, 10_007_000, long=False)
     assert best_harvest(book, 0, row, 5_000, 0.0, False)[1] == 0
+
+
+@pytest.mark.parametrize("cost, benefit, sold", [(137_484, 2.0462, 1), (137_485, 1.9162, 0)])
+def test_54_55_smallest_harvest(cost, benefit, sold):
+    for only_losses in (True, False):
+        book, row = book_with(1, cost, long=False, st=2_000_000)
+        price = np.array([100_000])
+        assert best_harvest(book, 0, row, 100_000, 0.0, only_losses) == (pytest.approx(benefit, abs=1e-4), 1)
+        book.worth[0] = 100_000
+        harvest(book, row, np.array([True]), price, np.zeros(1), only_losses)
+        assert book.sold[0] == sold and book.units[0] == 1 - sold
+
+
+def test_harvesting_a_worthless_share_ends():
+    """In this history a share falls to 1 paisa. Before the limit of 2 paise it was harvested thousands of times a day."""
+    market = prepare(simulate(3_220_473, Settings()).price)
+    for step in (5, 6, 7):
+        log = play(market, step, Case(amount=5_000_000 * 100)).log
+        harvests = [market.price[row, share] for row, kind, share, *_ in log.tolist()
+                    if kind == SELL and day_of(row)[1] == 11 and day_of(row)[2] < 21]
+        assert min(harvests) == 1  # still harvested at 1 paisa when that is worth something
+        assert len(log) < 2_000
+
+
+def test_a_full_log_stops_the_run():
+    book = make_book(1, 1, 0, True, 1)
+    note(book, 0, SELL, 0, 1, 1, 0, 0, 0)
+    with pytest.raises(ValueError, match="the log is full"):
+        note(book, 0, SELL, 0, 1, 1, 0, 0, 0)
 
 
 def test_tax_still_owed_in_april():

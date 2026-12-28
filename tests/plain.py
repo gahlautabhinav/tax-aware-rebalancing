@@ -181,7 +181,7 @@ class Plain:
         if month == 11 and self.step >= 5:
             while pick := max((self.best_harvest(i, rebuy.get(i, 0)) for i in self.alive if self.units[i]),
                               key=lambda x: (x[0], -x[1]), default=None):
-                if pick[0] <= 0:
+                if pick[0] <= 2:  # paise
                     break
                 _, i, units = pick
                 rebuy[i] = rebuy.get(i, 0) + self.sell(i, units)

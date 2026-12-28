@@ -11,8 +11,9 @@ import pytest
 import taxstudy
 from plain import Plain
 from taxstudy.core import LONG, SHORT, carry_on, make_book, new_lot, year_tax
+from taxstudy.ledger import Ledger
 from taxstudy.prices import DAY_1, YEAR, Settings, simulate
-from taxstudy.run import BUY, SELL, Case, Market, _start_day, play, prepare
+from taxstudy.run import BUY, SELL, Case, Market, _start_day, check_row, play, prepare
 from taxstudy.tax import Loss, settle
 
 LAKH = 10_000_000
@@ -45,6 +46,18 @@ def test_same_trades_as_the_plain_version(settings, case, step):
     different = [row for row in cash if row in slow.cash and cash[row] != slow.cash[row]]
     assert not different, f"cash first differs on row {different[0]}"
     assert len(slow.cash) >= 13 * settings["years"]
+
+
+@pytest.mark.parametrize("cost, sold", [(137_484, 1), (137_485, 0)])
+def test_54_55_smallest_harvest_in_the_plain_version(cost, sold):
+    """The whole runs above never come this close to the limit of 2 paise."""
+    slow = Plain(np.full((DAY_1 + YEAR, 1), 1_000.0), 6, Case(amount=1, monthly=0, dividend=0))  # one paisa buys nothing
+    slow.book, slow.year, slow.gains, slow.carried = Ledger(1), 1, [2_000_000, 0, 0, 0], ()
+    row = check_row(1, 11)
+    slow.book.buy(0, row - 1, 1, cost)
+    slow.units, slow.lots = [1], [slow.book.lots(0)]
+    slow.check(11)
+    assert slow.trades.get((row, 0), (0, 0)) == (sold, 0)
 
 
 def test_losses_over_many_years():

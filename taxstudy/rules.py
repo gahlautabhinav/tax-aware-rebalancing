@@ -9,6 +9,7 @@ __all__ = ["best_harvest", "make_book", "new_lot"]
 
 LATER_TAX = 0.13  # 12.5% and cess
 RESTART = 0.0078  # restarting the 12 months: 7.8 points of extra tax on an assumed 10% rise
+SMALLEST = 2.0  # paise. A smaller net benefit can come from rounding tax alone, and would repeat almost without end
 
 
 # Placing money. Money is planned first and spent at the end of the check, when the day's sales are known.
@@ -146,10 +147,12 @@ def _before_short_term_gain(book, row, i, price):
 
 @njit(cache=True)
 def harvest(book, row, alive, price, volatility, only_losses):
-    """Sell the share and quantity with the highest net benefit, recalculate, repeat. Rebuys happen tomorrow."""
+    """Sell the share and quantity with the highest net benefit while it is above SMALLEST, recalculate, repeat.
+
+    Rebuys happen tomorrow."""
     n = len(alive)
     while True:
-        best, share, units = 0.0, -1, 0
+        best, share, units = SMALLEST, -1, 0
         for i in range(n):
             if alive[i] and book.units[i]:
                 benefit, count = best_harvest(book, i, row, price[i], volatility[i], only_losses)

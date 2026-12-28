@@ -440,18 +440,22 @@ Written before any wealth was compared between steps. No setting, step or verdic
 
 **What happened.** The code was frozen at tag `p3-frozen`, the pilot gave N = 5,000, and the main run was started on 2026-12-28. It stopped twice with the error "the log is full". 28 of its 100 blocks of 50 histories were finished and saved. No table was written, the side checks were not started, and nobody has looked at any figure in those blocks.
 
-**The cause,** found on test seeds only. The harvest test compares this year's tax, which is rounded to whole paise, with charges that are not rounded. When a share has fallen to about 1 paisa, selling a hundred or so units, worth about a rupee, can look 0.9 paise better than doing nothing, only because of that rounding. The rule repeats until nothing looks better, so it sells the same share thousands of times in one day. Example: test seed 3,220,473, Rs 50 lakh with new money. The list of a run's trades has room for 16,064 entries, and an ordinary run needs fewer than 2,000. The study histories that failed have not been examined, so that they have the same cause is an inference.
+**The cause,** found on test seeds only. The harvest test compares this year's tax, which is rounded to whole paise, with charges that are not rounded. When a share has fallen to about 1 paisa, selling a hundred or so units, worth about a rupee, can look 0.9 paise better than doing nothing, only because of that rounding. The rule repeats until nothing looks better, so it sells the same share thousands of times in one day. Example: test seed 3,220,473, Rs 50 lakh with new money. The list of a run's trades has room for 16,064 entries in the main case. Ordinary test runs of the steps that harvest need fewer than 2,000, and of any step fewer than 3,000. The study histories that failed have not been examined, so that they have the same cause is an inference.
 
-**Options considered**
+**Options considered.** The figures below come from one-off checks on test seeds, made before the change was approved unless stated. Their scripts are not in this repository.
 
 - **A longer list,** with no change to any rule. Rejected: in three test runs the endless selling still had about 69,000 to 423,000 sales to go, roughly 0.3 to 1.9 hours each.
-- **A smallest net benefit for a harvest.** Chosen, at 2 paise. On 480 ordinary test runs it changed 4, by at most 0.00016% of final wealth. A limit of Rs 1 was also tried. It changed 22, one of them by 1.9%, so it was rejected.
+- **A smallest net benefit for a harvest.** Chosen, at 2 paise. On 480 ordinary test runs it changed 4, by at most 0.00016% of final wealth. A second check of 480 other runs, made after the change, found 14, by at most 0.0005%. A limit of Rs 1 was also tried. It changed 22, one of them by 1.9%, so it was rejected.
 
 **The change**
 
-1. **Harvest test (section 6):** a harvest is made only if its net benefit is **more than 2 paise**. "Repeat until none is positive" becomes "repeat until none is more than 2 paise". It applies to steps 5, 6 and 7 alike. Nothing else in the test changes, and the list of trades keeps its size, so any other endless loop would still stop the run with an error.
+1. **Harvest test (section 6):** a harvest is made only if its net benefit is **more than 2 paise**. "Repeat until none is positive" becomes "repeat until none is more than 2 paise". It applies to steps 5, 6 and 7 alike. Nothing else in the test changes, and the list of trades keeps its size, so any other endless selling would still stop the run with an error.
 2. **N stays 5,000,** and so do the 5,000 histories of the side checks. The pilot is not run again and `results/pilot.json` is not changed. The pilot used the rule as it was before.
 3. **What may run:** the study accepts the code fingerprint of that pilot, `12f7058ef5801ecc`, by name. Its own code must be exactly the code at a new tag, `p3-frozen-2`, which is made only after this change has been checked.
 4. **The main run starts again from its first history.** The 28 old blocks are kept unopened and are not used for any result.
+
+**Checked after the change,** on test seeds: 1,353 histories in which a share falls to 5 paise or less, across every main and side setting, 47,556 runs. No list was full. The fullest was 5,379 entries of 32,064, in the 20-year case. The slowest run took 111 seconds, for one search over about 1.6 billion units of a share at 1 paisa.
+
+The same check met one run that needed the April sale for unpaid tax, which item 15 of the P3 entry on steps said no test run had needed. It repaid a Rs 20 charge by selling a share at 1 paisa 103 times, and then ended. That rule is unchanged.
 
 No other step, setting, seed or verdict band changes.

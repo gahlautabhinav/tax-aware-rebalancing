@@ -1,4 +1,5 @@
-"""The main run and the side checks (PREREGISTRATION.md, sections 8 and 9). Both refuse to start until N is committed.
+"""The main run and the side checks (PREREGISTRATION.md, sections 8 and 9). Both refuse to start until N is
+committed and the code is exactly the code at the tag named in taxstudy/freeze.py.
 
 Run as the module `scripts.study` from the repository root:
     main | side          the registered run. Stop it at any time and run it again: finished blocks are kept in runs/.

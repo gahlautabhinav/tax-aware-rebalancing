@@ -21,6 +21,9 @@ SIDE_HISTORIES = 5_000  # 2,000 if the side checks had been expected to take ove
 CODE = ("taxstudy", "scripts/pilot.py", "scripts/study.py", "pyproject.toml")  # everything that can change a result
 TESTING = ("PYTEST_CURRENT_TEST", "TAXSTUDY_TESTS")  # the second is set by tests/conftest.py, also for subprocesses
 N_FILE = "results/pilot.json"
+# The harvest rule changed after the pilot (amendment of 2026-12-28). So the pilot's code is accepted by its fingerprint,
+# and the study's code must be the code at this tag.
+PILOT_CODE, TAG = "12f7058ef5801ecc", "p3-frozen-2"
 
 _open = range(0)
 
@@ -84,6 +87,8 @@ def check_code(root):
     # The root comes first when Python looks for a module, so a stray file there could replace a real one.
     if stray := sorted(f.name for f in root.iterdir() if f.suffix in (".py", ".pyd") or f.name in ("numpy", "numba", "llvmlite")):
         raise Refused("remove from the main folder: " + ", ".join(stray))
+    if stray := sorted(f.name for f in (root / "taxstudy").rglob("*.pyd")):  # Python prefers them to a .py of the same name
+        raise Refused("remove from taxstudy: " + ", ".join(stray))
     pins = re.findall(r'"(\w+)==([\w.]+)"', (root / "pyproject.toml").read_text(encoding="utf-8"))
     for name, wanted in pins:
         if version(name) != wanted:
@@ -91,7 +96,7 @@ def check_code(root):
 
 
 def committed_n(root):
-    """N and the number of side-check histories, if N is committed and the code is still the code of the pilot."""
+    """N and the number of side-check histories, if N is the registered pilot's and the code is the code at the tag."""
     check_code(root)
     try:
         committed = json.loads(_git(root, "show", f"HEAD:{N_FILE}"))
@@ -101,8 +106,14 @@ def committed_n(root):
         raise Refused(f"{N_FILE} differs from the committed one")
     if len(_git(root, "log", "--format=%h", "--", N_FILE).split()) != 1:
         raise Refused(f"{N_FILE} was committed more than once: N is fixed by one pilot")
-    if committed != pilot_record(committed["standard_error"], root):
-        raise Refused("the code or N has changed since the pilot")
+    if committed != {**pilot_record(committed["standard_error"], root), "code": PILOT_CODE}:
+        raise Refused(f"{N_FILE} is not what the registered pilot left behind")
+    try:
+        tagged = _git(root, "ls-tree", "-r", f"refs/tags/{TAG}", "--", *CODE)
+    except subprocess.CalledProcessError:
+        raise Refused(f"the code is not frozen yet: there is no tag {TAG}") from None
+    if tagged != _git(root, "ls-tree", "-r", "HEAD", "--", *CODE):
+        raise Refused(f"the code is not the code at the tag {TAG}")
     return committed["histories"], committed["side_check_histories"]
 
 

@@ -70,11 +70,25 @@ def repo(tmp_path):
     return tmp_path
 
 
+@pytest.fixture
+def after_pilot(repo, monkeypatch):
+    """N is committed by the pilot's code. Then the code changes, as it did on 2026-12-28. There is no tag yet."""
+    monkeypatch.setattr(freeze, "PILOT_CODE", freeze.fingerprint(repo))
+    save_n(repo)
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "N")
+    (repo / "taxstudy/a.py").write_bytes(b"x = 2\n")
+    git(repo, "commit", "-qam", "the harvest rule")
+    return repo
+
+
 def save_n(repo, record=None):
     (repo / freeze.N_FILE).write_text(json.dumps(record or freeze.pilot_record("0.050000", repo)))
 
 
-def test_study_starts_only_with_a_committed_n(repo):
+def test_study_starts_only_with_a_committed_n(repo, monkeypatch):
+    monkeypatch.setattr(freeze, "PILOT_CODE", freeze.fingerprint(repo))
+    git(repo, "tag", freeze.TAG)
     freeze.check_code(repo)
     with pytest.raises(freeze.Refused, match="N is not committed"):
         freeze.committed_n(repo)
@@ -91,10 +105,56 @@ def test_study_starts_only_with_a_committed_n(repo):
         freeze.committed_n(repo)
 
 
-def test_changed_code_is_refused(repo):
+def test_the_study_needs_the_new_tag(after_pilot):
+    """The pilot's old code is accepted by name, but the study runs only on the code at the tag."""
+    assert freeze.fingerprint(after_pilot) != freeze.PILOT_CODE
+    with pytest.raises(freeze.Refused, match=f"not frozen yet: there is no tag {freeze.TAG}"):
+        freeze.seeds_for("main", after_pilot)
+    git(after_pilot, "branch", freeze.TAG)  # a branch of that name is not a tag
+    with pytest.raises(freeze.Refused, match="not frozen yet"):
+        freeze.seeds_for("main", after_pilot)
+    git(after_pilot, "tag", "-a", freeze.TAG, "-m", "frozen again")
+    assert freeze.seeds_for("main", after_pilot) == range(1, 7_001)
+    assert freeze.seeds_for("side", after_pilot) == range(1, 5_001)
+
+
+@pytest.mark.parametrize("name", ["taxstudy/a.py", "taxstudy/new.py", "scripts/pilot.py", "scripts/study.py", "pyproject.toml"])
+def test_code_other_than_the_tag_is_refused(after_pilot, name):
+    git(after_pilot, "tag", freeze.TAG)
+    with open(after_pilot / name, "ab") as f:
+        f.write(b"# changed\n")
+    git(after_pilot, "add", ".")
+    git(after_pilot, "commit", "-qm", "changed after the tag")
+    with pytest.raises(freeze.Refused, match=f"not the code at the tag {freeze.TAG}"):
+        freeze.committed_n(after_pilot)
+
+
+def test_even_the_code_of_the_pilot_is_refused(after_pilot):
+    git(after_pilot, "tag", freeze.TAG)
+    (after_pilot / "taxstudy/a.py").write_bytes(b"x = 1\n")
+    git(after_pilot, "commit", "-qam", "back to the old rule")
+    assert freeze.fingerprint(after_pilot) == freeze.PILOT_CODE
+    with pytest.raises(freeze.Refused, match="not the code at the tag"):
+        freeze.committed_n(after_pilot)
+
+
+def test_only_the_registered_pilot_is_accepted(repo):
+    """Not a new pilot, even one run by the code at the tag."""
     save_n(repo)
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "N")
+    git(repo, "tag", freeze.TAG)
+    with pytest.raises(freeze.Refused, match="not what the registered pilot left behind"):
+        freeze.committed_n(repo)
+
+
+def test_the_registered_pilot():
+    record = json.loads((freeze.ROOT / freeze.N_FILE).read_text())
+    assert record == {**freeze.pilot_record("0.032614"), "code": freeze.PILOT_CODE}
+    assert (record["histories"], record["side_check_histories"], record["code"]) == (5_000, 5_000, "12f7058ef5801ecc")
+
+
+def test_changed_code_is_refused(repo):
     first = freeze.fingerprint(repo)
     for name in ("taxstudy/a.py", "scripts/pilot.py", "scripts/study.py", "pyproject.toml", "taxstudy/new.py"):
         path = repo / name
@@ -106,11 +166,7 @@ def test_changed_code_is_refused(repo):
             freeze.seeds_for("pilot", repo)
         assert freeze.fingerprint(repo) != first
         path.unlink() if before is None else path.write_bytes(before)
-    freeze.committed_n(repo)
-    (repo / "taxstudy/a.py").write_bytes(b"x = 2\n")
-    git(repo, "commit", "-qam", "committed, but not the code of the pilot")
-    with pytest.raises(freeze.Refused, match="changed since the pilot"):
-        freeze.committed_n(repo)
+    freeze.check_code(repo)
 
 
 def test_hidden_and_stray_files_are_refused(repo):
@@ -123,18 +179,24 @@ def test_hidden_and_stray_files_are_refused(repo):
     (repo / "bisect.py").write_bytes(b"")
     with pytest.raises(freeze.Refused, match="remove from the main folder: bisect.py"):
         freeze.check_code(repo)
+    (repo / "bisect.py").unlink()
+    (repo / "taxstudy/a.cp310-win_amd64.pyd").write_bytes(b"")
+    with pytest.raises(freeze.Refused, match="remove from taxstudy: a.cp310-win_amd64.pyd"):
+        freeze.check_code(repo)
 
 
-def test_the_registered_order(repo):
+def test_the_registered_order(repo, monkeypatch):
     """Pilot, commit N, main, side. Other scripts and results may come in between."""
     with pytest.raises(freeze.Refused, match="N is not committed"):
         freeze.seeds_for("main", repo)
     assert freeze.seeds_for("pilot", repo) == range(1_000_001, 1_001_001)
+    monkeypatch.setattr(freeze, "PILOT_CODE", freeze.fingerprint(repo))
     save_n(repo)
     with pytest.raises(freeze.Refused, match="already been run"):
         freeze.seeds_for("pilot", repo)
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "N")
+    git(repo, "tag", freeze.TAG)
     assert freeze.seeds_for("main", repo) == range(1, 7_001)
     (repo / "scripts/readme_numbers.py").write_text("z = 1")
     (repo / "results/main.md").write_text("made up")
@@ -153,11 +215,13 @@ def test_n_is_committed_once(repo):
         freeze.committed_n(repo)
 
 
-def test_an_n_that_does_not_follow_is_refused(repo):
+def test_an_n_that_does_not_follow_is_refused(repo, monkeypatch):
+    monkeypatch.setattr(freeze, "PILOT_CODE", freeze.fingerprint(repo))
+    git(repo, "tag", freeze.TAG)
     save_n(repo, {**freeze.pilot_record("0.050000", repo), "histories": 6_000})
     git(repo, "add", ".")
     git(repo, "commit", "-qm", "N")
-    with pytest.raises(freeze.Refused, match="changed since the pilot"):
+    with pytest.raises(freeze.Refused, match="not what the registered pilot left behind"):
         freeze.committed_n(repo)
 
 

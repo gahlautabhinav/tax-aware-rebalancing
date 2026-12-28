@@ -1,0 +1,1213 @@
+{
+ "main": [
+  {
+   "case": "Rs 10 lakh",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12271096818181818,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12593287272727272,
+   "share of the average": 0.024709237191341896,
+   "gap": [
+    -0.007923656228231657,
+    -0.035334118134671334,
+    0.016618164196688483
+   ],
+   "gap without it": [
+    -0.00932892654268791,
+    -0.03890276741228034,
+    0.016437753780565497
+   ],
+   "gap without the lowest three": [
+    -0.001892644699682755,
+    -0.020885922669063483,
+    0.016716936782436752
+   ]
+  },
+  {
+   "case": "Rs 10 lakh",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.047173967202957,
+    0.0
+   ],
+   "gap without it": [
+    -2.240068025975119,
+    -3.2224899305655703,
+    -0.3822209933623978
+   ],
+   "gap without the lowest three": [
+    -0.4710733380728864,
+    -0.6836070525138037,
+    -0.291986870304364
+   ]
+  },
+  {
+   "case": "Rs 50 lakh",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.1220471,
+    0.12327169818181818
+   ],
+   "highest share in any step": 0.12458065181818181,
+   "share of the average": 0.024196389632832487,
+   "gap": [
+    0.11891780541291919,
+    0.09715548306289291,
+    0.14138214581080202
+   ],
+   "gap without it": [
+    0.1184649888857372,
+    0.0946617165058063,
+    0.1417938640309187
+   ],
+   "gap without the lowest three": [
+    0.11898659001797274,
+    0.09506343672356968,
+    0.14303170143626084
+   ]
+  },
+  {
+   "case": "Rs 50 lakh",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.001049388,
+    0.0
+   ],
+   "highest share in any step": 0.002002002,
+   "share of the average": 0.9884234411217615,
+   "gap": [
+    -77.04497501655597,
+    -77.06555925387757,
+    0.04482132823458148
+   ],
+   "gap without it": [
+    -0.19370914442477716,
+    -0.3605675260478881,
+    0.14571695531039114
+   ],
+   "gap without the lowest three": [
+    0.04712803281488365,
+    -0.19595814604278156,
+    0.26999527421680086
+   ]
+  },
+  {
+   "case": "Rs 1 crore",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12225555636363636,
+    0.12334564272727273
+   ],
+   "highest share in any step": 0.12435526090909091,
+   "share of the average": 0.023990887040580854,
+   "gap": [
+    0.12807164182180042,
+    0.1044568782203897,
+    0.15185137788162933
+   ],
+   "gap without it": [
+    0.12821197887960523,
+    0.10411412309277691,
+    0.1533379060643319
+   ],
+   "gap without the lowest three": [
+    0.129680509233026,
+    0.10487351894940597,
+    0.15526140941268715
+   ]
+  },
+  {
+   "case": "Rs 1 crore",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.003797215,
+    0.006051463
+   ],
+   "highest share in any step": 0.006051463,
+   "share of the average": 0.875990555230904,
+   "gap": [
+    3.338264506329084,
+    -0.2255179141373964,
+    3.773345732530137
+   ],
+   "gap without it": [
+    -0.09739563328351242,
+    -0.25792765029879416,
+    0.18046140370668956
+   ],
+   "gap without the lowest three": [
+    0.08255680115632047,
+    -0.14865074344569787,
+    0.2928919663724736
+   ]
+  }
+ ],
+ "main gap without any one history": [
+  -0.010867547418523138,
+  0.0015110904812178916
+ ],
+ "side": [
+  {
+   "case": "5 years",
+   "new money": true,
+   "history": 3511,
+   "share of money paid in": [
+    0.125766225,
+    0.130315225
+   ],
+   "highest share in any step": 0.13606764375,
+   "share of the average": 0.016790198011819562,
+   "gap": [
+    -0.010904009957855898,
+    -0.04060635907944403,
+    0.029322365499654713
+   ],
+   "gap without it": [
+    -0.025757809127540998,
+    -0.0458398003271208,
+    -0.0038094653758178015
+   ],
+   "gap without the lowest three": [
+    -0.03395495238651547,
+    -0.05086835548498656,
+    -0.01643646810255184
+   ]
+  },
+  {
+   "case": "5 years",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00089535,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -1.8825870942618703,
+    0.0
+   ],
+   "gap without it": [
+    -1.2978440682110914,
+    -2.003963262729054,
+    -0.2030494211796105
+   ],
+   "gap without the lowest three": [
+    -0.24684952778278302,
+    -0.34342372979403685,
+    -0.15672971616319195
+   ]
+  },
+  {
+   "case": "20 years",
+   "new money": true,
+   "history": 73,
+   "share of money paid in": [
+    0.017064494117647058,
+    0.018107061764705883
+   ],
+   "highest share in any step": 0.023790858823529413,
+   "share of the average": 0.7027315035524402,
+   "gap": [
+    0.3401245025667208,
+    0.04690145836964839,
+    0.47384028218508073
+   ],
+   "gap without it": [
+    0.07404440640074217,
+    0.04155811260141791,
+    0.1107485880384432
+   ],
+   "gap without the lowest three": [
+    0.06764057808712742,
+    0.03755503875055801,
+    0.10104945375689219
+   ]
+  },
+  {
+   "case": "20 years",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00423799,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.8017452043866866,
+    0.0
+   ],
+   "gap without it": [
+    -1.9176342454449622,
+    -3.0572898911085487,
+    -0.1973614893773818
+   ],
+   "gap without the lowest three": [
+    -2.201085241990224,
+    -3.7115540326143255,
+    -0.22931324192691618
+   ]
+  },
+  {
+   "case": "10 shares",
+   "new money": true,
+   "history": 4328,
+   "share of money paid in": [
+    0.12940591818181818,
+    0.12730813181818182
+   ],
+   "highest share in any step": 0.1587451318181818,
+   "share of the average": 0.019918596305221734,
+   "gap": [
+    -0.031603523852462345,
+    -0.0657798516086113,
+    0.0007021140725603426
+   ],
+   "gap without it": [
+    -0.02766901765663876,
+    -0.061500266167544636,
+    0.007830315901079939
+   ],
+   "gap without the lowest three": [
+    -0.025421611463717575,
+    -0.06083427443266731,
+    0.00854064916389903
+   ]
+  },
+  {
+   "case": "10 shares",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.00137464,
+    0.0
+   ],
+   "highest share in any step": 0.00163925,
+   "share of the average": 0.9825515827243603,
+   "gap": [
+    -79.13066701751225,
+    -79.15227929384552,
+    -0.6448763814221228
+   ],
+   "gap without it": [
+    -1.3105558786387301,
+    -1.8823788968669677,
+    -0.5076480604226278
+   ],
+   "gap without the lowest three": [
+    -0.7591656617634246,
+    -1.2559218987514735,
+    -0.4006362831718485
+   ]
+  },
+  {
+   "case": "30 shares",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12226237727272728,
+    0.12436361363636364
+   ],
+   "highest share in any step": 0.13550908181818183,
+   "share of the average": 0.025766134444154064,
+   "gap": [
+    0.01622659799531423,
+    -0.002392188947867346,
+    0.035578587779875846
+   ],
+   "gap without it": [
+    0.010637610215961324,
+    -0.006196225606097272,
+    0.027719378646750514
+   ],
+   "gap without the lowest three": [
+    0.009950503868680016,
+    -0.005799769818637501,
+    0.026990342039047703
+   ]
+  },
+  {
+   "case": "30 shares",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00794265,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.4758426724893314,
+    0.0
+   ],
+   "gap without it": [
+    -1.9170453008220179,
+    -2.578143176441191,
+    -0.38718109478430107
+   ],
+   "gap without the lowest three": [
+    -0.5030678425405379,
+    -0.7384177130358056,
+    -0.26926743667118574
+   ]
+  },
+  {
+   "case": "Single-share volatility 35%",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12089994545454545,
+    0.12140103181818182
+   ],
+   "highest share in any step": 0.12648878636363636,
+   "share of the average": 0.027117584053422846,
+   "gap": [
+    0.019920517634910873,
+    0.00020930940742118766,
+    0.04436184938110607
+   ],
+   "gap without it": [
+    0.0189103368261776,
+    -0.0007791398939707594,
+    0.04406591970957545
+   ],
+   "gap without the lowest three": [
+    0.007264486260978309,
+    -0.005217733092803045,
+    0.020614504767445033
+   ]
+  },
+  {
+   "case": "Single-share volatility 35%",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00216602,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -0.8498353487628184,
+    0.0
+   ],
+   "gap without it": [
+    -0.6930198884668268,
+    -0.8846164419676372,
+    -0.20494505889075965
+   ],
+   "gap without the lowest three": [
+    -0.24950594632699682,
+    -0.3282811508679523,
+    -0.123957638286516
+   ]
+  },
+  {
+   "case": "Winners keep rising, 0.5% a month",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12383401818181818,
+    0.12345869090909091
+   ],
+   "highest share in any step": 0.12693278181818182,
+   "share of the average": 0.02481563688450782,
+   "gap": [
+    -0.01249290759846744,
+    -0.03486778018796215,
+    0.008800817553876192
+   ],
+   "gap without it": [
+    -0.011758245303226111,
+    -0.03607460095427373,
+    0.010675707386011658
+   ],
+   "gap without the lowest three": [
+    -0.007574759840167644,
+    -0.027621934853578133,
+    0.011803675722775629
+   ]
+  },
+  {
+   "case": "Winners keep rising, 0.5% a month",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00179561,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.512346986447142,
+    0.0
+   ],
+   "gap without it": [
+    -1.9256389330257786,
+    -2.62455893472148,
+    -0.4751243140816235
+   ],
+   "gap without the lowest three": [
+    -0.5630551836084113,
+    -0.7721804664109685,
+    -0.39180698430771416
+   ]
+  },
+  {
+   "case": "Winners keep rising, 1.0% a month",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12410535454545454,
+    0.12349177727272727
+   ],
+   "highest share in any step": 0.12818148636363635,
+   "share of the average": 0.02536075719145504,
+   "gap": [
+    -0.034782132472344074,
+    -0.05813677208482611,
+    -0.012290475728683033
+   ],
+   "gap without it": [
+    -0.033926064912203735,
+    -0.056971702152645444,
+    -0.009979646303709455
+   ],
+   "gap without the lowest three": [
+    -0.038190757489930505,
+    -0.062120229944133756,
+    -0.015598157873830999
+   ]
+  },
+  {
+   "case": "Winners keep rising, 1.0% a month",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00188145,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.8347196315694645,
+    0.0
+   ],
+   "gap without it": [
+    -2.1875339496181834,
+    -2.9724272212326683,
+    -0.6143813999128295
+   ],
+   "gap without the lowest three": [
+    -0.7111866457578034,
+    -0.9387129380780515,
+    -0.5090655295511166
+   ]
+  },
+  {
+   "case": "Past losers catch up, 0.5% a month",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12301899545454545,
+    0.12251463181818181
+   ],
+   "highest share in any step": 0.1251154909090909,
+   "share of the average": 0.02428549053604861,
+   "gap": [
+    0.008151799372870805,
+    -0.01860163967880446,
+    0.030730758448756064
+   ],
+   "gap without it": [
+    0.009745027978693699,
+    -0.0192188078477597,
+    0.03404252120709582
+   ],
+   "gap without the lowest three": [
+    0.016986902943475712,
+    -0.0017747935123712199,
+    0.03596066414468122
+   ]
+  },
+  {
+   "case": "Past losers catch up, 0.5% a month",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00147888,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.649923436809702,
+    0.0
+   ],
+   "gap without it": [
+    -1.946607551764151,
+    -2.8140802330526813,
+    -0.2733626015038073
+   ],
+   "gap without the lowest three": [
+    -0.36626684550817346,
+    -0.5745265451218643,
+    -0.20488685772370943
+   ]
+  },
+  {
+   "case": "No failures",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12313982727272728,
+    0.12303979545454545
+   ],
+   "highest share in any step": 0.12539716818181817,
+   "share of the average": 0.02490194442163215,
+   "gap": [
+    0.0022503647927463177,
+    -0.017093354059371367,
+    0.021547322515329103
+   ],
+   "gap without it": [
+    0.0025884712489254724,
+    -0.016867410021479578,
+    0.021841316461268113
+   ],
+   "gap without the lowest three": [
+    0.0013899916113997435,
+    -0.018095075341301236,
+    0.021085284401886388
+   ]
+  },
+  {
+   "case": "No failures",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00163091,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.5174633950590253,
+    0.0
+   ],
+   "gap without it": [
+    -1.8520579651652707,
+    -2.655150978317157,
+    -0.436220071822415
+   ],
+   "gap without the lowest three": [
+    -0.5077375152540033,
+    -0.6614133833253099,
+    -0.3244115918033128
+   ]
+  },
+  {
+   "case": "Failures 1.2% a year",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.11989360454545454,
+    0.12173696363636363
+   ],
+   "highest share in any step": 0.12470783181818182,
+   "share of the average": 0.025369498057443037,
+   "gap": [
+    0.017328340203165205,
+    -0.004762660973054755,
+    0.03936755805816334
+   ],
+   "gap without it": [
+    0.012459510102764249,
+    -0.008344489969074354,
+    0.03242833082362829
+   ],
+   "gap without the lowest three": [
+    0.016321791220750725,
+    -0.0031477824363552506,
+    0.036554776599314116
+   ]
+  },
+  {
+   "case": "Failures 1.2% a year",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00077182,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.7410830000017543,
+    0.0
+   ],
+   "gap without it": [
+    -1.9512478258540629,
+    -2.9122513275230832,
+    -0.43835626433473973
+   ],
+   "gap without the lowest three": [
+    -0.5330821637113824,
+    -0.7287313092698391,
+    -0.32187431393762694
+   ]
+  },
+  {
+   "case": "Loss on a failed company reduces tax",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12262900454545454,
+    0.12333832727272727
+   ],
+   "highest share in any step": 0.12716057727272728,
+   "share of the average": 0.024815108707345025,
+   "gap": [
+    -0.01822395702251267,
+    -0.04460901122341378,
+    0.005171507737931084
+   ],
+   "gap without it": [
+    -0.020651532587527832,
+    -0.048150512237957764,
+    0.003724610316767762
+   ],
+   "gap without the lowest three": [
+    -0.014522656398114009,
+    -0.034169332129096584,
+    0.0036430644836391132
+   ]
+  },
+  {
+   "case": "Loss on a failed company reduces tax",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.053866661208544,
+    0.0
+   ],
+   "gap without it": [
+    -2.2758651712673768,
+    -3.2336854558451305,
+    -0.36655437726286155
+   ],
+   "gap without the lowest three": [
+    -0.466478069680078,
+    -0.6948255665892314,
+    -0.27004008570676313
+   ]
+  },
+  {
+   "case": "Sell line 1.2 x target",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12290966818181819,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12593287272727272,
+   "share of the average": 0.024242705936074155,
+   "gap": [
+    0.09934591506316348,
+    0.08048296407396147,
+    0.11999234463367608
+   ],
+   "gap without it": [
+    0.1011406386564433,
+    0.08230458784809849,
+    0.12105189905792775
+   ],
+   "gap without the lowest three": [
+    0.10045742734803387,
+    0.0810240634239471,
+    0.1209913719083219
+   ]
+  },
+  {
+   "case": "Sell line 1.2 x target",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -1.9039721768112634,
+    0.0
+   ],
+   "gap without it": [
+    -1.3937037084159059,
+    -2.0136612737276747,
+    -0.1339602593983547
+   ],
+   "gap without the lowest three": [
+    -0.17465502982383896,
+    -0.2560403712758209,
+    -0.08209569726687237
+   ]
+  },
+  {
+   "case": "Sell line 1.8 x target",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12500105454545454,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12762514545454545,
+   "share of the average": 0.02410064172252706,
+   "gap": [
+    -0.08953143997786928,
+    -0.13274292486248696,
+    -0.0502366926617149
+   ],
+   "gap without it": [
+    -0.0866807761193007,
+    -0.13233076659780246,
+    -0.0465434567405801
+   ],
+   "gap without the lowest three": [
+    -0.07571280331407682,
+    -0.11330448415452862,
+    -0.04116600642606511
+   ]
+  },
+  {
+   "case": "Sell line 1.8 x target",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.00065312,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 0.9953506564406973,
+   "gap": [
+    -73.50105042602107,
+    -73.51011391339071,
+    -0.8139540971535493
+   ],
+   "gap without it": [
+    -2.6122317614147965,
+    -3.2877040147938668,
+    -0.6253443257241408
+   ],
+   "gap without the lowest three": [
+    -0.7572568776310635,
+    -1.0335305286812417,
+    -0.47281362509967223
+   ]
+  },
+  {
+   "case": "Sell down to the 7% line",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12601745454545454,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12609143636363637,
+   "share of the average": 0.023771652865520056,
+   "gap": [
+    -0.1061453655046165,
+    -0.14281990929633429,
+    -0.07062242606399877
+   ],
+   "gap without it": [
+    -0.10100567963639406,
+    -0.13992075730192804,
+    -0.06638390919135224
+   ],
+   "gap without the lowest three": [
+    -0.09325108730521947,
+    -0.12797652563885625,
+    -0.06261650557717847
+   ]
+  },
+  {
+   "case": "Sell down to the 7% line",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.5807224355178273,
+    0.0
+   ],
+   "gap without it": [
+    -2.7590090274606336,
+    -3.744281751411007,
+    -0.6156074852583088
+   ],
+   "gap without the lowest three": [
+    -0.7040710653831987,
+    -0.9038565173961763,
+    -0.505596119308431
+   ]
+  },
+  {
+   "case": "Waiting cap 2 x target",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12271096818181818,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12593287272727272,
+   "share of the average": 0.02470447602751024,
+   "gap": [
+    -0.009858786615880355,
+    -0.03327620531091748,
+    0.011113055427405644
+   ],
+   "gap without it": [
+    -0.011311639556481623,
+    -0.03613033535603769,
+    0.01130647382455707
+   ],
+   "gap without the lowest three": [
+    -0.006078413498450175,
+    -0.0235232993963038,
+    0.012299081531961352
+   ]
+  },
+  {
+   "case": "Waiting cap 2 x target",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.0059338535551587,
+    0.0
+   ],
+   "gap without it": [
+    -2.214466667327029,
+    -3.1756272233509306,
+    -0.38278350938848826
+   ],
+   "gap without the lowest three": [
+    -0.4733184076020297,
+    -0.6840128384839027,
+    -0.29180023842272057
+   ]
+  },
+  {
+   "case": "Waiting cap 4 x target",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12271096818181818,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12593287272727272,
+   "share of the average": 0.024705436762377284,
+   "gap": [
+    -0.006772991240021398,
+    -0.034174474951813937,
+    0.01744804755160042
+   ],
+   "gap without it": [
+    -0.008149577018425447,
+    -0.037511864365029644,
+    0.01691240414387601
+   ],
+   "gap without the lowest three": [
+    -0.0006809642237914915,
+    -0.020180612155347853,
+    0.018276592892789614
+   ]
+  },
+  {
+   "case": "Waiting cap 4 x target",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.0470543498843474,
+    0.0
+   ],
+   "gap without it": [
+    -2.2399310206555922,
+    -3.222204215159677,
+    -0.3823809509700843
+   ],
+   "gap without the lowest three": [
+    -0.47063340671754583,
+    -0.6829258638192518,
+    -0.29014732447138275
+   ]
+  },
+  {
+   "case": "Other income Rs 2 lakh",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12403278636363636,
+    0.12554519545454546
+   ],
+   "highest share in any step": 0.12913574545454545,
+   "share of the average": 0.0259000479782589,
+   "gap": [
+    -0.016425358127336587,
+    -0.041695582865444815,
+    0.007379381064535701
+   ],
+   "gap without it": [
+    -0.0211534537568161,
+    -0.04438434435551042,
+    0.002672284576826674
+   ],
+   "gap without the lowest three": [
+    -0.028619727345700063,
+    -0.05047261413705369,
+    -0.007036148896303583
+   ]
+  },
+  {
+   "case": "Other income Rs 2 lakh",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00179886,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -2.2376620803513556,
+    0.0
+   ],
+   "gap without it": [
+    -1.6795294737446818,
+    -2.3429054489241383,
+    -0.4969075476363052
+   ],
+   "gap without the lowest three": [
+    -0.5807416585872496,
+    -0.7583857394276238,
+    -0.40678604976772803
+   ]
+  },
+  {
+   "case": "Surcharge off",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12271096818181818,
+    0.12314551363636364
+   ],
+   "highest share in any step": 0.12593287272727272,
+   "share of the average": 0.024749282758827224,
+   "gap": [
+    -0.002589521704826403,
+    -0.02987153640941078,
+    0.02193699594545343
+   ],
+   "gap without it": [
+    -0.0038648612223113332,
+    -0.033630930007450786,
+    0.021949026162898122
+   ],
+   "gap without the lowest three": [
+    0.0037395741152366213,
+    -0.0152538229400343,
+    0.02241056841125704
+   ]
+  },
+  {
+   "case": "Surcharge off",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.0,
+    0.0
+   ],
+   "highest share in any step": 0.00172725,
+   "share of the average": 1.0,
+   "gap": [
+    0.0,
+    -3.0472581497028313,
+    0.0
+   ],
+   "gap without it": [
+    -2.240071699070259,
+    -3.2225671648693237,
+    -0.3818118304252284
+   ],
+   "gap without the lowest three": [
+    -0.4706474680937378,
+    -0.6831757858765029,
+    -0.2913461687981235
+   ]
+  },
+  {
+   "case": "Surcharge off, Rs 50 lakh",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.1220471,
+    0.12327169818181818
+   ],
+   "highest share in any step": 0.12458065181818181,
+   "share of the average": 0.02428804512808771,
+   "gap": [
+    0.13483274243722843,
+    0.11249623303773386,
+    0.15716430145370328
+   ],
+   "gap without it": [
+    0.13476819869356582,
+    0.11054750564264296,
+    0.15787485746635815
+   ],
+   "gap without the lowest three": [
+    0.13460319134269838,
+    0.11017976022029134,
+    0.15932885286443585
+   ]
+  },
+  {
+   "case": "Surcharge off, Rs 50 lakh",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.001049388,
+    0.0
+   ],
+   "highest share in any step": 0.002002002,
+   "share of the average": 0.988428389797977,
+   "gap": [
+    -77.04499431097324,
+    -77.06557190323043,
+    0.04850928583692322
+   ],
+   "gap without it": [
+    -0.19142343587097654,
+    -0.35933481912527143,
+    0.1493426252139046
+   ],
+   "gap without the lowest three": [
+    0.05185144960315391,
+    -0.19150594983429198,
+    0.2732388257571352
+   ]
+  },
+  {
+   "case": "Surcharge off, Rs 1 crore",
+   "new money": true,
+   "history": 3570,
+   "share of money paid in": [
+    0.12225555636363636,
+    0.12334564272727273
+   ],
+   "highest share in any step": 0.12435526090909091,
+   "share of the average": 0.024054956803161248,
+   "gap": [
+    0.14711724519379743,
+    0.1231289246218331,
+    0.17208279022242493
+   ],
+   "gap without it": [
+    0.14772164410701372,
+    0.12190175661224416,
+    0.1729461124519887
+   ],
+   "gap without the lowest three": [
+    0.15161667362846298,
+    0.12657698972357442,
+    0.176244651229923
+   ]
+  },
+  {
+   "case": "Surcharge off, Rs 1 crore",
+   "new money": false,
+   "history": 1171,
+   "share of money paid in": [
+    0.003797215,
+    0.006051463
+   ],
+   "highest share in any step": 0.006051463,
+   "share of the average": 0.875331176713582,
+   "gap": [
+    3.3432183495619547,
+    -0.20212365817221634,
+    3.7765529736929944
+   ],
+   "gap without it": [
+    -0.06145090411360021,
+    -0.23100678471996133,
+    0.2300410769101153
+   ],
+   "gap without the lowest three": [
+    0.1456055865810485,
+    -0.09301911722561187,
+    0.34318177605859035
+   ]
+  }
+ ],
+ "histories that end with nothing in any step or case": [
+  1171
+ ],
+ "price floor": {
+  "shares": 6000,
+  "met the floor": 12
+ }
+}

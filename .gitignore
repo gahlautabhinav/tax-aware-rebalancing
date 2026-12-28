@@ -33,3 +33,7 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 .hypothesis/
+*.egg-info/
+
+# test blocks made by .github/rehearse_side.py and CI
+rehearsal/

@@ -1,0 +1,60 @@
+# Tests, a small rerun that must equal the committed files byte for byte, and the README's numbers.
+# It never starts the study. Windows, because Linux gives slightly different last digits.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6 numba==0.68.1 pytest==9.2.0
+      - run: python -m pytest -q
+
+  same-results:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # for the tag p3-frozen-2
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.10"
+      - run: python -m pip install --disable-pip-version-check numpy==2.2.6 numba==0.68.1
+
+      - name: The README's numbers come from results/
+        run: python -m scripts.readme_numbers --check
+      - name: The study's code is the frozen code
+        run: git diff --exit-code p3-frozen-2 HEAD -- taxstudy scripts/pilot.py scripts/study.py pyproject.toml
+      - name: The realism checks again, equal to the committed table
+        run: |
+          python -m scripts.realism > /dev/null
+          git diff --exit-code -- results
+      - name: Every side check on 50 test histories, equal to the laptop's
+        run: |
+          python -c "from pathlib import Path; from taxstudy import batch; batch.run('side', range(3000001, 3000051), Path('rehearsal'), 1)"
+          head -n 1 .github/side_rehearsal.sha256 | tr -d '\r' | sha256sum -c -

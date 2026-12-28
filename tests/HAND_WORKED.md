@@ -156,3 +156,10 @@ Worked out from section 8 of `PREREGISTRATION.md` before the code. All wealth he
 | # | Working |
 |---|---|
 | 53 | From case 37: 9,983 units and 15.49 in cash, so 9,98,315.49 just before the final sale. Buying cost 1,684.51 in charges. Selling 500 units: 50.00 + 26.87 + 20 = 96.87, three times; 499 units: 49.90 + 26.82 + 20 = 96.72, 17 times; together 1,934.85. Final wealth **9,96,380.64**, charges **3,619.36**, tax 0, volatility 0, largest weight 50,000 / 9,98,315.49 = **5.00844%**, trades 20 + 20 = **40** |
+
+**Smallest harvest.** Added on 2026-12-28 with the amendment of that day, before the code was changed. One unit at Rs 1,000, short-term, no price impact, short-term gains of Rs 20,000 so far. Selling costs 100 paise STT and 2,053.7405 other charges, so 97,846.2595 paise are bought back, for 165.1062 in charges. Restarting the 12 months costs 0.78% of that, 763.2008.
+
+| # | The unit cost | Working, in paise |
+|---|---|---|
+| 54 | 1,374.84 | loss 39,537.7405, tax saved 4,16,000 − 4,07,776 = 8,224. Net benefit 8,224 − 5,139.9063 − 2,153.7405 − 165.1062 − 763.2008 = **2.0462**: harvested |
+| 55 | 1,374.85 | loss 39,538.7405, tax saved still 8,224. Net benefit **1.9162**: left alone |

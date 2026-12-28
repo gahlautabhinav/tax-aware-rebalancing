@@ -433,3 +433,25 @@ Written before any wealth was compared between steps. No setting, step or verdic
 **Judging the predictions**
 
 17. The predictions in section 10 are compared with the measured gaps, without intervals. "Step 0 gains on every other step" means that each other step's lead over step 0, in % a year, is smaller than in the main case. "The reverse" means it is larger. "Step 3 adds almost nothing" means its gap lies in the tie band.
+
+### 2026-12-28: a small change to the harvest rule, made after the study began
+
+**This changes a registered rule after the main run had started.** It was made because the run could not finish, and before anyone had looked at any figure from it.
+
+**What happened.** The code was frozen at tag `p3-frozen`, the pilot gave N = 5,000, and the main run was started on 2026-12-28. It stopped twice with the error "the log is full". 28 of its 100 blocks of 50 histories were finished and saved. No table was written, the side checks were not started, and nobody has looked at any figure in those blocks.
+
+**The cause,** found on test seeds only. The harvest test compares this year's tax, which is rounded to whole paise, with charges that are not rounded. When a share has fallen to about 1 paisa, selling a hundred or so units, worth about a rupee, can look 0.9 paise better than doing nothing, only because of that rounding. The rule repeats until nothing looks better, so it sells the same share thousands of times in one day. Example: test seed 3,220,473, Rs 50 lakh with new money. The list of a run's trades has room for 16,064 entries, and an ordinary run needs fewer than 2,000. The study histories that failed have not been examined, so that they have the same cause is an inference.
+
+**Options considered**
+
+- **A longer list,** with no change to any rule. Rejected: in three test runs the endless selling still had about 69,000 to 423,000 sales to go, roughly 0.3 to 1.9 hours each.
+- **A smallest net benefit for a harvest.** Chosen, at 2 paise. On 480 ordinary test runs it changed 4, by at most 0.00016% of final wealth. A limit of Rs 1 was also tried. It changed 22, one of them by 1.9%, so it was rejected.
+
+**The change**
+
+1. **Harvest test (section 6):** a harvest is made only if its net benefit is **more than 2 paise**. "Repeat until none is positive" becomes "repeat until none is more than 2 paise". It applies to steps 5, 6 and 7 alike. Nothing else in the test changes, and the list of trades keeps its size, so any other endless loop would still stop the run with an error.
+2. **N stays 5,000,** and so do the 5,000 histories of the side checks. The pilot is not run again and `results/pilot.json` is not changed. The pilot used the rule as it was before.
+3. **What may run:** the study accepts the code fingerprint of that pilot, `12f7058ef5801ecc`, by name. Its own code must be exactly the code at a new tag, `p3-frozen-2`, which is made only after this change has been checked.
+4. **The main run starts again from its first history.** The 28 old blocks are kept unopened and are not used for any result.
+
+No other step, setting, seed or verdict band changes.

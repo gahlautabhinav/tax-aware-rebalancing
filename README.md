@@ -6,12 +6,19 @@ For someone in India who holds shares directly: does deciding each rebalancing t
 
 **Result: a <!-- m:verdict -->tie<!-- /m -->.** The trade-by-trade engine came out <!-- m:gap -->-0.008<!-- /m -->% a year against the simple habits, with a 95% interval of <!-- m:range -->-0.035 to +0.017<!-- /m -->, over <!-- m:histories -->5,000<!-- /m --> simulated histories. We had said in advance that anything smaller than 0.10% a year either way is a tie.
 
+| At a glance | |
+|---|---|
+| Simulated histories | **<!-- m:histories -->5,000<!-- /m -->** |
+| Engine against the simple habits, % a year (95% interval) | **<!-- m:gap -->-0.008<!-- /m -->** (<!-- m:range -->-0.035 to +0.017<!-- /m -->) |
+| Predictions that were right | **<!-- m:right -->8<!-- /m --> of <!-- m:predictions -->14<!-- /m -->** |
+| Side checks at Rs 10 lakh that are ties | **<!-- m:side_ties -->14<!-- /m --> of <!-- m:side_count -->18<!-- /m -->** |
+
 - **Pre-registered.** The question, rules, settings, verdict lines and predictions were fixed in [PREREGISTRATION.md](PREREGISTRATION.md) and tagged `preregistration` before any ledger, tax, simulation or rule code existed. Later changes are dated amendments at the end of that file.
 - **One rule changed after the study had begun.** See [the harvest rule](#the-harvest-rule-changed-after-the-study-began).
 - **Predictions:** <!-- m:right -->8<!-- /m --> of <!-- m:predictions -->14<!-- /m --> were right and <!-- m:wrong -->6<!-- /m --> were wrong. All are [listed below](#predictions-against-results).
 - **The verdict is about this one engine.** It doesn't show that no engine could do better.
 
-Every result number in this file is written by `scripts/readme_numbers.py` from the files in `results/`, between hidden markers. CI fails if one drifts.
+Every result number in this file is written by `scripts/readme_numbers.py` from the files in `results/`, between hidden markers. The charts are drawn by `scripts/charts.py` from the same files and the registered predictions. CI fails if a number or a chart drifts.
 
 ## What was compared
 
@@ -34,6 +41,10 @@ The investor starts with Rs 10 lakh in 20 shares, adds 1% of that each month for
 
 Rs 10 lakh, with new money, caution level 3. Amounts are averages in Rs lakh, and "worst 5%" is the average of the worst 5% of histories.
 
+<!-- m:steps_chart -->
+![Chart of each step's gap to the step before. The full engine measures -0.008% a year against the simple habits (95% interval -0.035 to +0.017), inside the tie zone of -0.10 to +0.10. This is the only verdict. No other step's measured gap reaches the win line at +0.25, though the interval for yearly crosses it.](docs/img/steps.svg)
+<!-- /m -->
+
 <!-- m:steps_table -->
 | Step | Guaranteed amount, % a year | Gap to the step before (95% interval) | Average final wealth | Worst 5% | Largest weight | Tax | Charges |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -54,6 +65,10 @@ Rs 10 lakh, with new money, caution level 3. Amounts are averages in Rs lakh, an
 ## Predictions against results
 
 Written before any code and judged on the measured gaps, without their intervals. Gaps are in % a year.
+
+<!-- m:predictions_chart -->
+![Chart of predicted against measured gaps for the seven steps. Five fell in the predicted band. Two missed: bands (predicted +0.00, measured -0.11) and using the yearly limit (predicted +0.35, measured +0.02).](docs/img/predictions.svg)
+<!-- /m -->
 
 <!-- m:predictions_table -->
 | Comparison | Predicted | Measured | Result |
@@ -95,6 +110,10 @@ At caution level 3 the engine measures <!-- m:size_50 -->+0.12<!-- /m --> at Rs 
 ## Side checks
 
 Each changes one setting of the main case; the last two rows switch the surcharge off at the larger sizes. All use new money and caution level 3. **They are descriptions, not verdicts, and none can replace the main result.**
+
+<!-- m:side_chart -->
+![Chart of the full engine's gap to the simple habits in 20 side checks. At Rs 10 lakh, 14 of 18 are ties. The 20-year gap of +0.34 stands out, but one history makes most of it. Against habits that sell at 1.2 times the target the gap is +0.10; against habits that sell less, the engine measures behind, at -0.09 and -0.11. All three are unclear. The two checks at larger sizes, with the surcharge off, are small gains below the win line.](docs/img/side.svg)
+<!-- /m -->
 
 <!-- m:side_table -->
 | One setting changed | Step 7 over step 6, % a year (95% interval) | Band |
@@ -180,6 +199,7 @@ python -m pip install numpy==2.2.6 numba==0.68.1 pytest==9.2.0
 python -m pytest                             # the tests
 python -m scripts.realism                    # the realism checks again, a few seconds
 python -m scripts.readme_numbers --check     # does this README match results/?
+python -m scripts.charts                     # draw the three charts again
 
 python -m scripts.study main                 # the full main run: about an hour on a 14-core laptop
 python -m scripts.study side                 # the side checks: about 2 hours on a GitHub runner
@@ -187,15 +207,16 @@ python -m scripts.post_hoc                   # the looks after the result; needs
 ```
 
 - **Windows and Linux differ in the last digits.** In a one-off comparison the trades were identical, but some amounts differ far behind the decimal point. The published files were made on Windows, so CI runs there and compares exactly.
-- **CI** runs the tests, repeats the realism checks and one block of 50 test histories, compares both with the committed ones, and checks this README. It doesn't repeat the study.
+- **CI** runs the tests, repeats the realism checks and one block of 50 test histories, compares both with the committed ones, draws the charts again, and checks this README. It doesn't repeat the study.
 - **Where the runs happened.** The main run was done on the author's laptop. The side checks were done on a GitHub runner with [this workflow](.github/workflows/side-checks.yml), after nine test blocks came out byte for byte the same as on the laptop.
 
 | Path | Contents |
 |---|---|
 | `PREREGISTRATION.md` | The specification, the predictions and all amendments |
 | `taxstudy/` | Ledger, tax, costs, simulated prices, the steps, the engine and the measure |
-| `scripts/` | The realism checks, pilot, study, looks after the result, and README numbers |
+| `scripts/` | The realism checks, pilot, study, looks after the result, README numbers and charts |
 | `results/` | Everything published, as the scripts wrote it |
+| `docs/img/` | The three charts in this README |
 | `tests/` | Hand-worked cases, and plain second versions of the main parts to compare with |
 
 ## How it was made

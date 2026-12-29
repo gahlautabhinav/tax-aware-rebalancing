@@ -48,6 +48,10 @@ jobs:
 
       - name: The README's numbers come from results/
         run: python -m scripts.readme_numbers --check
+      - name: The charts drawn again, equal to the committed ones
+        run: |
+          python -m scripts.charts
+          git diff --exit-code -- docs/img
       - name: The study's code is the frozen code
         run: git diff --exit-code p3-frozen-2 HEAD -- taxstudy scripts/pilot.py scripts/study.py pyproject.toml
       - name: The realism checks again, equal to the committed table

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="504" viewBox="0 0 480 504" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>The full engine ties with the simple habits</title>
+<rect width="480" height="504" fill="#ffffff"/>
+<text x="12" y="28" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">The full engine ties with the simple habits</text>
+<text x="12" y="49" font-size="15" fill="#595959" text-anchor="start">Gap of each step to the step before it, with 95% intervals.</text>
+<text x="12" y="70" font-size="15" fill="#595959" text-anchor="start">Rs 10 lakh, with new money, caution level 3.</text>
+<text x="12" y="104" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Descriptions, not verdicts</text>
+<text x="272.29" y="130" font-size="14" fill="#595959" text-anchor="middle">tie zone</text>
+<text x="365.14" y="130" font-size="14" fill="#595959" text-anchor="middle">win from +0.25</text>
+<rect class="tie" x="235.14" y="138" width="74.29" height="228" fill="#dfe5ec"/>
+<line x1="198.0" y1="138" x2="198.0" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="235.14" y1="138" x2="235.14" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="309.43" y1="138" x2="309.43" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="346.57" y1="138" x2="346.57" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="383.71" y1="138" x2="383.71" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="420.86" y1="138" x2="420.86" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="458.0" y1="138" x2="458.0" y2="366" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="272.29" y1="138" x2="272.29" y2="366" stroke="#191919" stroke-width="1.5" class="zero"/>
+<line x1="365.14" y1="138" x2="365.14" y2="366" stroke="#595959" stroke-width="1.5" class="win" stroke-dasharray="6 4"/>
+<text x="12" y="162" font-size="15" fill="#191919" text-anchor="start">1 yearly</text>
+<line x1="308.31" y1="157" x2="395.53" y2="157" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="308.31" y1="149" x2="308.31" y2="165" stroke="#595959" stroke-width="2"/>
+<line x1="395.53" y1="149" x2="395.53" y2="165" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="351.07" cy="157" r="4" fill="#595959"/>
+<text x="12" y="200" font-size="15" fill="#191919" text-anchor="start">2 bands</text>
+<line x1="201.82" y1="195" x2="254.34" y2="195" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="201.82" y1="187" x2="201.82" y2="203" stroke="#595959" stroke-width="2"/>
+<line x1="254.34" y1="187" x2="254.34" y2="203" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="229.99" cy="195" r="4" fill="#595959"/>
+<text x="12" y="238" font-size="15" fill="#191919" text-anchor="start">3 new money first</text>
+<line x1="268.93" y1="233" x2="285.89" y2="233" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="268.93" y1="225" x2="268.93" y2="241" stroke="#595959" stroke-width="2"/>
+<line x1="285.89" y1="225" x2="285.89" y2="241" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="277.93" cy="233" r="4" fill="#595959"/>
+<text x="12" y="276" font-size="15" fill="#191919" text-anchor="start">4 wait</text>
+<line x1="281.23" y1="271" x2="287.86" y2="271" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="281.23" y1="263" x2="281.23" y2="279" stroke="#595959" stroke-width="2"/>
+<line x1="287.86" y1="263" x2="287.86" y2="279" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="284.56" cy="271" r="4" fill="#595959"/>
+<text x="12" y="314" font-size="15" fill="#191919" text-anchor="start">5 harvest losses</text>
+<line x1="272.31" y1="309" x2="272.6" y2="309" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="272.31" y1="301" x2="272.31" y2="317" stroke="#595959" stroke-width="2"/>
+<line x1="272.6" y1="301" x2="272.6" y2="317" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="272.44" cy="309" r="4" fill="#595959"/>
+<text x="12" y="352" font-size="15" fill="#191919" text-anchor="start">6 use the yearly limit</text>
+<line x1="275.82" y1="347" x2="285.03" y2="347" stroke="#595959" stroke-width="2.5" class="interval"/>
+<line x1="275.82" y1="339" x2="275.82" y2="355" stroke="#595959" stroke-width="2"/>
+<line x1="285.03" y1="339" x2="285.03" y2="355" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="280.46" cy="347" r="4" fill="#595959"/>
+<text x="12" y="400" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">The only verdict: a tie</text>
+<rect class="tie" x="235.14" y="408" width="74.29" height="38" fill="#dfe5ec"/>
+<line x1="198.0" y1="408" x2="198.0" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="235.14" y1="408" x2="235.14" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="309.43" y1="408" x2="309.43" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="346.57" y1="408" x2="346.57" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="383.71" y1="408" x2="383.71" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="420.86" y1="408" x2="420.86" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="458.0" y1="408" x2="458.0" y2="446" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="272.29" y1="408" x2="272.29" y2="446" stroke="#191919" stroke-width="1.5" class="zero"/>
+<line x1="365.14" y1="408" x2="365.14" y2="446" stroke="#595959" stroke-width="1.5" class="win" stroke-dasharray="6 4"/>
+<text x="12" y="432" font-size="15" fill="#191919" text-anchor="start">7 full engine</text>
+<line x1="259.16" y1="427" x2="278.46" y2="427" stroke="#257de0" stroke-width="2.5" class="interval"/>
+<line x1="259.16" y1="419" x2="259.16" y2="435" stroke="#257de0" stroke-width="2"/>
+<line x1="278.46" y1="419" x2="278.46" y2="435" stroke="#257de0" stroke-width="2"/>
+<circle class="measured" cx="269.34" cy="427" r="4" fill="#257de0"/>
+<text x="198.0" y="466" font-size="14" fill="#595959" text-anchor="middle">-0.2</text>
+<text x="235.14" y="466" font-size="14" fill="#595959" text-anchor="middle">-0.1</text>
+<text x="272.29" y="466" font-size="14" fill="#595959" text-anchor="middle">0</text>
+<text x="309.43" y="466" font-size="14" fill="#595959" text-anchor="middle">+0.1</text>
+<text x="346.57" y="466" font-size="14" fill="#595959" text-anchor="middle">+0.2</text>
+<text x="383.71" y="466" font-size="14" fill="#595959" text-anchor="middle">+0.3</text>
+<text x="420.86" y="466" font-size="14" fill="#595959" text-anchor="middle">+0.4</text>
+<text x="458.0" y="466" font-size="14" fill="#595959" text-anchor="middle">+0.5</text>
+<text x="458" y="490" font-size="15" fill="#191919" text-anchor="end">Gap to the step before, % a year</text>
+</svg>

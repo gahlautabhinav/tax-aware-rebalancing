@@ -18,7 +18,7 @@ def test_a_changed_number_is_noticed(tmp_path, monkeypatch):
         (tmp_path / "results" / file.name).write_bytes(file.read_bytes())
     monkeypatch.setattr(numbers, "ROOT", tmp_path)
     marked = f"<!-- m:gap -->{found['gap']}<!-- /m -->"
-    assert text.count(marked) == 1
+    assert marked in text
 
     (tmp_path / "README.md").write_text(text.replace(marked, "<!-- m:gap -->+0.500<!-- /m -->"), encoding="utf-8")
     with pytest.raises(SystemExit, match="drifted"):

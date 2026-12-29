@@ -109,6 +109,29 @@ def values():
         "realism": f"{sum(row['passed'] for row in realism)} of {len(realism)}",
         "floor": f"{later['price floor']['met the floor']} of {later['price floor']['shares']:,}",
     }
+    def picture(name, words):
+        return f"\n![{words}](docs/img/{name}.svg)\n"
+
+    # The alt texts say these in words.
+    assert top["band"] == "tie" and all(row["gap"] < 0.25 for row in steps("Rs 10 lakh", True)[1:])
+    assert [row[3] for row in judged[:7]] == [True, False, True, True, True, False, True]
+    assert [k for k, row in enumerate(steps("Rs 10 lakh", True)[1:], 1) if row["high"] >= 0.25] == [1]
+    assert steps("Sell line 1.2 x target", True)[7]["band"].startswith("unclear")
+    assert len(checks) == 20 and all(row["band"] == "small gain" for case, row in checks if case.startswith("Surcharge off, "))
+    out["steps_chart"] = picture("steps", (
+        f"Chart of each step's gap to the step before. The full engine measures {out['gap']}% a year against the simple habits "
+        f"(95% interval {out['range']}), inside the tie zone of -0.10 to +0.10. This is the only verdict. No other step's "
+        "measured gap reaches the win line at +0.25, though the interval for yearly crosses it."))
+    out["predictions_chart"] = picture("predictions", (
+        f"Chart of predicted against measured gaps for the seven steps. Five fell in the predicted band. Two missed: bands "
+        f"(predicted {signed(PREDICTED[1][0], 2)}, measured {signed(steps('Rs 10 lakh', True)[2]['gap'], 2)}) and using the "
+        f"yearly limit (predicted {out['limit_predicted']}, measured {out['limit_found']})."))
+    out["side_chart"] = picture("side", (
+        f"Chart of the full engine's gap to the simple habits in 20 side checks. At Rs 10 lakh, {out['side_ties']} of "
+        f"{out['side_count']} are ties. The 20-year gap of {out['long_gap']} stands out, but one history makes most of it. "
+        f"Against habits that sell at 1.2 times the target the gap is {out['line_low']}; against habits that sell less, the engine "
+        f"measures behind, at {out['line_high']} and {out['line_down']}. All three are unclear. "
+        "The two checks at larger sizes, with the surcharge off, are small gains below the win line."))
     out["steps_table"] = table(
         ["Step", "Guaranteed amount, % a year", "Gap to the step before (95% interval)", "Average final wealth",
          "Worst 5%", "Largest weight", "Tax", "Charges"],

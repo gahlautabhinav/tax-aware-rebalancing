@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="479" viewBox="0 0 480 479" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>Predicted and measured: 5 of these 7 right</title>
+<rect width="480" height="479" fill="#ffffff"/>
+<text x="12" y="28" font-size="18" fill="#191919" text-anchor="start" font-weight="bold">Predicted and measured: 5 of these 7 right</text>
+<text x="12" y="49" font-size="15" fill="#595959" text-anchor="start">Gap of each step to the step before it. Rs 10 lakh, with new</text>
+<text x="12" y="70" font-size="15" fill="#595959" text-anchor="start">money, caution level 3. A miss is a gap in another band than</text>
+<text x="12" y="91" font-size="15" fill="#595959" text-anchor="start">predicted.</text>
+<circle cx="24" cy="116" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<text x="38" y="121" font-size="15" fill="#191919" text-anchor="start">predicted</text>
+<circle cx="134" cy="116" r="4.5" fill="#595959"/>
+<text x="148" y="121" font-size="15" fill="#191919" text-anchor="start">measured</text>
+<circle cx="240" cy="116" r="4.5" fill="#c2500a"/>
+<text x="254" y="121" font-size="15" fill="#191919" text-anchor="start">measured, a miss</text>
+<text x="272.29" y="147" font-size="14" fill="#595959" text-anchor="middle">tie zone</text>
+<text x="365.14" y="147" font-size="14" fill="#595959" text-anchor="middle">win from +0.25</text>
+<rect class="tie" x="235.14" y="155" width="74.29" height="266" fill="#dfe5ec"/>
+<line x1="198.0" y1="155" x2="198.0" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="235.14" y1="155" x2="235.14" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="309.43" y1="155" x2="309.43" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="346.57" y1="155" x2="346.57" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="383.71" y1="155" x2="383.71" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="420.86" y1="155" x2="420.86" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="458.0" y1="155" x2="458.0" y2="421" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="272.29" y1="155" x2="272.29" y2="421" stroke="#191919" stroke-width="1.5" class="zero"/>
+<line x1="365.14" y1="155" x2="365.14" y2="421" stroke="#595959" stroke-width="1.5" class="win" stroke-dasharray="6 4"/>
+<text x="12" y="179" font-size="15" fill="#191919" text-anchor="start">1 yearly</text>
+<line x1="346.57" y1="174" x2="351.07" y2="174" stroke="#595959" stroke-width="2.5"/>
+<circle class="predicted" cx="346.57" cy="174" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="351.07" cy="174" r="4.5" fill="#595959"/>
+<text x="12" y="217" font-size="15" fill="#191919" text-anchor="start">2 bands</text>
+<line x1="272.29" y1="212" x2="229.99" y2="212" stroke="#c2500a" stroke-width="2.5"/>
+<circle class="predicted" cx="272.29" cy="212" r="8" fill="#ffffff" stroke="#c2500a" stroke-width="2"/>
+<circle class="measured" cx="229.99" cy="212" r="4.5" fill="#c2500a"/>
+<text x="286.29" y="217" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">miss</text>
+<text x="12" y="255" font-size="15" fill="#191919" text-anchor="start">3 new money first</text>
+<line x1="290.86" y1="250" x2="277.93" y2="250" stroke="#595959" stroke-width="2.5"/>
+<circle class="predicted" cx="290.86" cy="250" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="277.93" cy="250" r="4.5" fill="#595959"/>
+<text x="12" y="293" font-size="15" fill="#191919" text-anchor="start">4 wait</text>
+<line x1="290.86" y1="288" x2="284.56" y2="288" stroke="#595959" stroke-width="2.5"/>
+<circle class="predicted" cx="290.86" cy="288" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="284.56" cy="288" r="4.5" fill="#595959"/>
+<text x="12" y="331" font-size="15" fill="#191919" text-anchor="start">5 harvest losses</text>
+<line x1="272.29" y1="326" x2="272.44" y2="326" stroke="#595959" stroke-width="2.5"/>
+<circle class="predicted" cx="272.29" cy="326" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="272.44" cy="326" r="4.5" fill="#595959"/>
+<text x="12" y="369" font-size="15" fill="#191919" text-anchor="start">6 use the yearly limit</text>
+<line x1="402.29" y1="364" x2="280.46" y2="364" stroke="#c2500a" stroke-width="2.5"/>
+<circle class="predicted" cx="402.29" cy="364" r="8" fill="#ffffff" stroke="#c2500a" stroke-width="2"/>
+<circle class="measured" cx="280.46" cy="364" r="4.5" fill="#c2500a"/>
+<text x="416.29" y="369" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">miss</text>
+<text x="12" y="407" font-size="15" fill="#191919" text-anchor="start">7 full engine</text>
+<line x1="283.43" y1="402" x2="269.34" y2="402" stroke="#595959" stroke-width="2.5"/>
+<circle class="predicted" cx="283.43" cy="402" r="8" fill="#ffffff" stroke="#595959" stroke-width="2"/>
+<circle class="measured" cx="269.34" cy="402" r="4.5" fill="#595959"/>
+<text x="198.0" y="441" font-size="14" fill="#595959" text-anchor="middle">-0.2</text>
+<text x="235.14" y="441" font-size="14" fill="#595959" text-anchor="middle">-0.1</text>
+<text x="272.29" y="441" font-size="14" fill="#595959" text-anchor="middle">0</text>
+<text x="309.43" y="441" font-size="14" fill="#595959" text-anchor="middle">+0.1</text>
+<text x="346.57" y="441" font-size="14" fill="#595959" text-anchor="middle">+0.2</text>
+<text x="383.71" y="441" font-size="14" fill="#595959" text-anchor="middle">+0.3</text>
+<text x="420.86" y="441" font-size="14" fill="#595959" text-anchor="middle">+0.4</text>
+<text x="458.0" y="441" font-size="14" fill="#595959" text-anchor="middle">+0.5</text>
+<text x="458" y="465" font-size="15" fill="#191919" text-anchor="end">Gap to the step before, % a year</text>
+</svg>
